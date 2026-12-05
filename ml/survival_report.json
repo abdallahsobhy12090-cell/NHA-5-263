@@ -1,0 +1,7 @@
+{
+  "patients_used": 286343,
+  "cox_c_index_all_test": 0.7937,
+  "cox_c_index_up_to_2018": 0.7855,
+  "boosting_c_index_up_to_2018": 0.796,
+  "cox_calibration_max_gap_5y": 0.065
+}

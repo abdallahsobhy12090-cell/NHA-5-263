@@ -1,0 +1,482 @@
+[
+ {
+  "id": 1,
+  "title": "Child with ALL on chemotherapy",
+  "input": {
+   "race": "White",
+   "ethnicity": "Hispanic (All Races)",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Single (never married)",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 6,
+   "sex": "Female",
+   "type": "Acute Lymphocytic Leukemia",
+   "chemo": "Yes"
+  },
+  "expected": {
+   "estimate": "Likely to survive beyond 5 years",
+   "risk": "Low risk",
+   "p5y": 0.074,
+   "p1y": 0.023
+  }
+ },
+ {
+  "id": 2,
+  "title": "Teenager with ALL on chemotherapy",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Single (never married)",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 16,
+   "sex": "Male",
+   "type": "Acute Lymphocytic Leukemia",
+   "chemo": "Yes"
+  },
+  "expected": {
+   "estimate": "Likely to survive beyond 5 years",
+   "risk": "Low risk",
+   "p5y": 0.235,
+   "p1y": 0.101
+  }
+ },
+ {
+  "id": 3,
+  "title": "Young adult AML on chemotherapy",
+  "input": {
+   "race": "Chinese",
+   "ethnicity": "Non-Hispanic Asian or Pacific Islander",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Married (including common law)",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 28,
+   "sex": "Female",
+   "type": "Acute Myeloid Leukemia",
+   "chemo": "Yes"
+  },
+  "expected": {
+   "estimate": "Likely to survive beyond 5 years",
+   "risk": "Low risk",
+   "p5y": 0.386,
+   "p1y": 0.185
+  }
+ },
+ {
+  "id": 4,
+  "title": "Middle-aged CML on chemotherapy",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Married (including common law)",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 45,
+   "sex": "Male",
+   "type": "Chronic Myeloid Leukemia",
+   "chemo": "Yes"
+  },
+  "expected": {
+   "estimate": "Likely to survive beyond 5 years",
+   "risk": "Low risk",
+   "p5y": 0.117,
+   "p1y": 0.04
+  }
+ },
+ {
+  "id": 5,
+  "title": "CLL watch-and-wait, age 58",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Married (including common law)",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 58,
+   "sex": "Female",
+   "type": "Chronic Lymphocytic Leukemia",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely to survive beyond 5 years",
+   "risk": "Low risk",
+   "p5y": 0.053,
+   "p1y": 0.021
+  }
+ },
+ {
+  "id": 6,
+  "title": "CLL, age 74, widowed",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Widowed",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 74,
+   "sex": "Male",
+   "type": "Chronic Lymphocytic Leukemia",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely to survive beyond 5 years",
+   "risk": "Low risk",
+   "p5y": 0.431,
+   "p1y": 0.142
+  }
+ },
+ {
+  "id": 7,
+  "title": "Very old CLL patient, no chemo",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Widowed",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 88,
+   "sex": "Female",
+   "type": "Chronic Lymphocytic Leukemia",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely death within 3 years",
+   "risk": "High risk",
+   "p5y": 0.699,
+   "p1y": 0.248
+  }
+ },
+ {
+  "id": 8,
+  "title": "Hairy-cell / other lymphocytic, age 52",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Married (including common law)",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 52,
+   "sex": "Male",
+   "type": "Other Lymphocytic Leukemia",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely to survive beyond 5 years",
+   "risk": "Low risk",
+   "p5y": 0.079,
+   "p1y": 0.035
+  }
+ },
+ {
+  "id": 9,
+  "title": "AML age 55 on chemotherapy",
+  "input": {
+   "race": "Black",
+   "ethnicity": "Non-Hispanic Black",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Married (including common law)",
+   "income": "$50,000 - $54,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 55,
+   "sex": "Male",
+   "type": "Acute Myeloid Leukemia",
+   "chemo": "Yes"
+  },
+  "expected": {
+   "estimate": "Likely death within 2 years",
+   "risk": "High risk",
+   "p5y": 0.72,
+   "p1y": 0.48
+  }
+ },
+ {
+  "id": 10,
+  "title": "AML age 68 on chemotherapy",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Divorced",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 68,
+   "sex": "Female",
+   "type": "Acute Myeloid Leukemia",
+   "chemo": "Yes"
+  },
+  "expected": {
+   "estimate": "Likely death within 1 year",
+   "risk": "High risk",
+   "p5y": 0.867,
+   "p1y": 0.595
+  }
+ },
+ {
+  "id": 11,
+  "title": "AML age 78, no chemotherapy",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Married (including common law)",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 78,
+   "sex": "Male",
+   "type": "Acute Myeloid Leukemia",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely death within 6 months",
+   "risk": "High risk",
+   "p5y": 0.98,
+   "p1y": 0.898
+  }
+ },
+ {
+  "id": 12,
+  "title": "AML age 86, widowed, no chemotherapy",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Widowed",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 86,
+   "sex": "Female",
+   "type": "Acute Myeloid Leukemia",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely death within 6 months",
+   "risk": "High risk",
+   "p5y": 0.99,
+   "p1y": 0.935
+  }
+ },
+ {
+  "id": 13,
+  "title": "AML age 92, clinical diagnosis only",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Clinical diagnosis only",
+   "radiation": "None/Unknown",
+   "marital": "Widowed",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 92,
+   "sex": "Male",
+   "type": "Acute Myeloid Leukemia",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely death within 1 month",
+   "risk": "High risk",
+   "p5y": 0.997,
+   "p1y": 0.967
+  }
+ },
+ {
+  "id": 14,
+  "title": "Acute monocytic leukemia age 63, chemo",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Married (including common law)",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 63,
+   "sex": "Male",
+   "type": "Acute Monocytic Leukemia",
+   "chemo": "Yes"
+  },
+  "expected": {
+   "estimate": "Likely death within 1 year",
+   "risk": "High risk",
+   "p5y": 0.825,
+   "p1y": 0.569
+  }
+ },
+ {
+  "id": 15,
+  "title": "Acute monocytic leukemia age 82, no chemo",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Widowed",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 82,
+   "sex": "Female",
+   "type": "Acute Monocytic Leukemia",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely death within 1 month",
+   "risk": "High risk",
+   "p5y": 0.986,
+   "p1y": 0.958
+  }
+ },
+ {
+  "id": 16,
+  "title": "Other acute leukemia age 70, no chemo",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Married (including common law)",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 70,
+   "sex": "Male",
+   "type": "Other Acute Leukemia",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely death within 1 month",
+   "risk": "High risk",
+   "p5y": 0.924,
+   "p1y": 0.787
+  }
+ },
+ {
+  "id": 17,
+  "title": "Other acute leukemia age 89, clinical dx",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Clinical diagnosis only",
+   "radiation": "None/Unknown",
+   "marital": "Widowed",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 89,
+   "sex": "Female",
+   "type": "Other Acute Leukemia",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely death within 1 month",
+   "risk": "High risk",
+   "p5y": 0.989,
+   "p1y": 0.96
+  }
+ },
+ {
+  "id": 18,
+  "title": "Aleukemic/NOS age 91, clinical dx",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Clinical diagnosis only",
+   "radiation": "None/Unknown",
+   "marital": "Widowed",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 91,
+   "sex": "Male",
+   "type": "Aleukemic, Subleukemic and NOS",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely death within 1 month",
+   "risk": "High risk",
+   "p5y": 0.974,
+   "p1y": 0.775
+  }
+ },
+ {
+  "id": 19,
+  "title": "CML age 66 on chemotherapy",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Widowed",
+   "income": "$75,000 - $79,999",
+   "rural": "Counties in metropolitan areas ge 1 million pop",
+   "tumors": 1,
+   "age": 66,
+   "sex": "Male",
+   "type": "Chronic Myeloid Leukemia",
+   "chemo": "Yes"
+  },
+  "expected": {
+   "estimate": "Likely death within 5 years",
+   "risk": "High risk",
+   "p5y": 0.52,
+   "p1y": 0.193
+  }
+ },
+ {
+  "id": 20,
+  "title": "CMML age 80, no chemotherapy",
+  "input": {
+   "race": "White",
+   "ethnicity": "Non-Hispanic White",
+   "confirm": "Positive histology",
+   "radiation": "None/Unknown",
+   "marital": "Married (including common law)",
+   "income": "$75,000 - $79,999",
+   "rural": "Nonmetropolitan counties adjacent to a metropolitan area",
+   "tumors": 1,
+   "age": 80,
+   "sex": "Male",
+   "type": "Other Myeloid/Monocytic Leukemia",
+   "chemo": "No/Unknown"
+  },
+  "expected": {
+   "estimate": "Likely death within 6 months",
+   "risk": "High risk",
+   "p5y": 0.915,
+   "p1y": 0.765
+  }
+ }
+]

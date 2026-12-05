@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leukemia Insights</title>
+<style>
+:root{
+  --bg:#f7f5f0; --card:#ffffff; --ink:#1f2a44; --muted:#6f768a; --line:#ebe6db;
+  --gold:#b8935a; --gold-soft:#f4ecdc; --navy:#1f2a44;
+  --bad:#cf6a63; --ok:#4f9a82; --warn:#d3a85f;
+  --c1:#3b5b8c; --c2:#7fb0a1; --c3:#d3a85f; --c4:#d98f8a; --c5:#9a8cc9; --c6:#86b7d6; --c7:#c8b79a; --c8:#5f6f8f;
+  --shadow:0 1px 2px rgba(31,42,68,.04),0 8px 24px rgba(31,42,68,.06);
+}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 system-ui,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif}
+header{background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.wrap{max-width:1280px;margin:0 auto;padding:0 22px}
+.top{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:14px 0}
+.logo{font-weight:700;font-size:21px;display:flex;gap:10px;align-items:center;letter-spacing:.2px}
+.logo i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#e3c58f);display:inline-block;box-shadow:0 0 0 4px var(--gold-soft)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{border:0;background:none;color:var(--muted);padding:9px 16px;border-radius:999px;font:inherit;cursor:pointer;transition:.15s}
+nav button:hover{background:var(--gold-soft);color:var(--ink)}
+nav button.on{background:var(--navy);color:#fff;font-weight:600}
+main{padding:30px 0 70px}
+section{display:none}section.on{display:block}
+h2{margin:0 0 4px;font-size:28px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 22px}
+.err{background:#fdecea;border:1px solid #f3c1bc;color:#8a2c25;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--a,var(--gold))}
+.kpi .l{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
+.kpi .v{font-family:Georgia,serif;font-size:28px;font-weight:700;margin:3px 0 1px}
+.kpi .s{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:900px){.c4,.c6,.c8{grid-column:span 12}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 2px;font-size:17px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:13px}
+.box{position:relative;height:310px}.box.tall{height:390px}
+.note{background:var(--gold-soft);border:1px solid #ecdcb9;border-radius:14px;padding:12px 16px;font-size:13.5px;margin-bottom:18px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+label{display:flex;flex-direction:column;font-size:12.5px;color:var(--muted);gap:5px}
+input,select{font:inherit;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fcfbf8}
+input:focus,select:focus{outline:2px solid var(--gold-soft);border-color:var(--gold)}
+.btn{background:var(--navy);color:#fff;border:0;border-radius:12px;padding:12px 24px;font:inherit;font-weight:600;cursor:pointer;transition:.15s}
+.btn:hover{background:#2c3a5e}.btn:disabled{opacity:.6}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn.ghost:hover{background:var(--gold-soft)}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.result{margin-top:20px;padding:20px;border-radius:16px;border:2px solid var(--line);display:none;background:#fcfbf8}
+.result.high{border-color:var(--bad)}.result.low{border-color:var(--ok)}
+.result .big{font-family:Georgia,serif;font-size:30px;font-weight:700}
+.bar{height:12px;border-radius:8px;background:#efeadf;overflow:hidden;margin:10px 0}.bar b{display:block;height:100%;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
+tr:hover td{background:#fbf9f4}
+.pill{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.h{background:#fbe6e3;color:#a2453e}.pill.l{background:#e1f1ea;color:#2f7a60}.pill.m{background:#f4ecdc;color:#8a6a2f}
+.warn{border-left:4px solid var(--gold);padding:10px 14px;background:#fcfbf8;border-radius:8px;font-size:13.5px;margin-top:16px}
+/* ERD viewer */
+.erdtools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.erdtools .hint{color:var(--muted);font-size:12.5px;margin-left:6px}
+#erdwrap{position:relative;height:72vh;min-height:520px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:
+  radial-gradient(circle at 1px 1px,#e8e2d4 1px,transparent 0) 0 0/22px 22px,#fffdf9;cursor:grab;touch-action:none}
+#erdwrap{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;outline:none}
+#erdwrap.drag{cursor:grabbing}
+#stage g[id^="entity-"]{user-select:text;-webkit-user-select:text;cursor:text}
+#stage g[id^="entity-"] text,#stage g[id^="entity-"] span,#stage g[id^="entity-"] foreignObject{user-select:text;-webkit-user-select:text}
+#erdwrap:fullscreen{height:100vh;border-radius:0}
+#stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#stage svg{max-width:none!important}
+#stage g[id^="entity-"]{transition:opacity .15s,filter .15s}
+#stage .erd-dim{opacity:.18}
+#stage g.erd-hl{filter:drop-shadow(0 6px 14px rgba(59,91,140,.55))}
+#stage .erd-edge-hl{stroke:#b8935a!important;stroke-width:3px!important}
+.metric-note{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="logo"><i></i> Leukemia Insights</div>
+  <nav id="nav">
+    <button data-s="s1" class="on">1 · Overview</button><button data-s="s2">2 · Leukemia types</button>
+    <button data-s="s3">3 · Patients &amp; equity</button><button data-s="s4">4 · Treatment &amp; outcomes</button>
+    <button data-s="s5">5 · Risk predictor</button><button data-s="s6">6 · Data model &amp; ML</button>
+  </nav></div></header>
+<main class="wrap">
+
+<section id="s1" class="on"><h2>Overview</h2><p class="sub">SEER leukemia registry, 2000–2023 · every figure comes live from the SQL Server warehouse <code>LeukemiaDW</code>.</p>
+  <div class="kpis" id="k1"></div>
+  <div class="grid">
+    <div class="card c8"><h3>Diagnoses per year</h3><p>Registered cases (bars) and the share who died (line)</p><div class="box"><canvas id="ch_year"></canvas></div></div>
+    <div class="card c4"><h3>Case mix</h3><p>Share of cases by leukemia type (%)</p><div class="box"><canvas id="ch_mix"></canvas></div></div>
+    <div class="card c6"><h3>Average age at diagnosis</h3><p>Years, by diagnosis year</p><div class="box"><canvas id="ch_age_year"></canvas></div></div>
+    <div class="card c6"><h3>Chemotherapy use</h3><p>% of cases receiving chemotherapy, by diagnosis year</p><div class="box"><canvas id="ch_chemo_year"></canvas></div></div>
+  </div></section>
+
+<section id="s2"><h2>Leukemia types</h2><p class="sub">How the leukemia categories differ in volume, age and survival.</p>
+  <div class="kpis" id="k2"></div>
+  <div class="grid">
+    <div class="card c6"><h3>Cases by type</h3><p>Total registered diagnoses</p><div class="box tall"><canvas id="ch_type_cases"></canvas></div></div>
+    <div class="card c6"><h3>Mortality by type</h3><p>% who died of leukemia vs. of other causes</p><div class="box tall"><canvas id="ch_type_mort"></canvas></div></div>
+    <div class="card c6"><h3>Survival milestones</h3><p>% alive at 1, 3 and 5 years (diagnosed up to 2018)</p><div class="box tall"><canvas id="ch_milestones"></canvas></div></div>
+    <div class="card c6"><h3>Average age at diagnosis</h3><p>Years</p><div class="box tall"><canvas id="ch_type_age"></canvas></div></div>
+    <div class="card c12"><h3>Type trends over time</h3><p>Cases per year for the four most common types</p><div class="box"><canvas id="ch_type_year"></canvas></div></div>
+  </div></section>
+
+<section id="s3"><h2>Patients &amp; equity</h2><p class="sub">Who gets leukemia, and how outcomes differ by age, sex, race, income and geography.</p>
+  <div class="kpis" id="k3"></div>
+  <div class="grid">
+    <div class="card c8"><h3>Age profile</h3><p>Cases (bars) and mortality % (line) by age group</p><div class="box tall"><canvas id="ch_age"></canvas></div></div>
+    <div class="card c4"><h3>Sex</h3><p>Cases and mortality %</p><div class="box tall"><canvas id="ch_sex"></canvas></div></div>
+    <div class="card c6"><h3>Race &amp; ethnicity</h3><p>Mortality %</p><div class="box"><canvas id="ch_race"></canvas></div></div>
+    <div class="card c6"><h3>Household income</h3><p>Mortality % by county median income band</p><div class="box"><canvas id="ch_income"></canvas></div></div>
+    <div class="card c6"><h3>Urban vs rural</h3><p>Mortality % by county type</p><div class="box"><canvas id="ch_rural"></canvas></div></div>
+    <div class="card c6"><h3>Marital status</h3><p>Mortality % (affected by age: widowed patients are the oldest)</p><div class="box"><canvas id="ch_marital"></canvas></div></div>
+  </div></section>
+
+<section id="s4"><h2>Treatment &amp; outcomes</h2><p class="sub">Treatment patterns, time to treatment and causes of death.</p>
+  <div class="note">These are observational comparisons. Patients who receive chemotherapy are usually younger and fitter, so raw differences do <b>not</b> prove that a treatment works or fails.</div>
+  <div class="kpis" id="k4"></div>
+  <div class="grid">
+    <div class="card c8"><h3>Chemotherapy vs no chemotherapy</h3><p>Mortality % by leukemia type</p><div class="box tall"><canvas id="ch_chemo"></canvas></div></div>
+    <div class="card c4"><h3>Radiation</h3><p>Cases by radiation type</p><div class="box tall"><canvas id="ch_rad"></canvas></div></div>
+    <div class="card c6"><h3>Time from diagnosis to treatment</h3><p>Mortality % by delay</p><div class="box"><canvas id="ch_ttt"></canvas></div></div>
+    <div class="card c6"><h3>Reporting source</h3><p>Where the case was reported from · mortality %</p><div class="box"><canvas id="ch_src"></canvas></div></div>
+    <div class="card c12"><h3>Top causes of death</h3><p>Among patients who died</p><div class="box tall"><canvas id="ch_cod"></canvas></div></div>
+  </div></section>
+
+<section id="s5"><h2>Risk predictor</h2><p class="sub">Enter a patient's details. The model estimates the chance of death within <b>1, 6, 12, 24, 36 and 60 months</b>. Every submission is saved in the database (patient, diagnosis and prediction tables).</p>
+  <div class="card"><form id="pf"></form>
+    <div style="margin-top:18px"><button class="btn" id="pbtn" form="pf">Predict risk</button></div>
+    <div class="result" id="res"></div>
+    <div class="warn">Educational project, not a medical device. The model learns from past registry data and cannot replace clinical judgement.</div></div>
+
+  <div class="card" style="margin-top:18px"><h3>20 ready-made test patients</h3>
+    <p>Press <b>Load</b> to put a patient in the form above, then <b>Predict risk</b> (saves it). Or press <b>Run all 20</b> to check the model on every case without saving anything.</p>
+    <div style="margin-bottom:12px"><button class="btn ghost" id="runall">Run all 20 (not saved)</button> <span class="metric-note" id="runinfo"></span></div>
+    <div style="overflow:auto"><table id="tests"></table></div></div>
+
+  <div class="card" style="margin-top:18px"><h3>Latest predictions saved in the database</h3><p>Read from <code>app.Prediction</code> joined to <code>fact.Diagnosis</code></p><div id="recent"></div></div></section>
+
+<section id="s6"><h2>Data model &amp; machine learning</h2><p class="sub">Star schema on SQL Server and the model behind the predictor.</p>
+  <div class="grid">
+    <div class="card c12"><h3>Model card</h3><div class="kpis" id="k6" style="margin-top:12px"></div>
+      <table id="mt" style="margin-top:10px"></table>
+      <div class="warn"><b>About accuracy:</b> only the 1-month model is above 90 %, and an “everyone survives” guess already scores 90.2 % there, so it adds nothing. The useful numbers are AUC and balanced accuracy. The data contains only leukemia patients, so “has cancer or not” cannot be learned. With information known at diagnosis the 5-year ceiling is ≈ 78–80 %. Adding “survival months” gives 96 % but is <b>data leakage</b> (known only after the outcome), so it is excluded.</div></div>
+    <div class="card c12"><h3>Entity-relationship diagram</h3>
+      <p>Normalised dimensions around one fact table. Hover a table to highlight it and its relationships.</p>
+      <div class="erdtools">
+        <button class="btn ghost sm" id="zin">＋ Zoom in</button><button class="btn ghost sm" id="zout">－ Zoom out</button>
+        <button class="btn ghost sm" id="zfit">Fit all</button><button class="btn ghost sm" id="z100">100 %</button><button class="btn ghost sm" id="zfull">⛶ Full screen</button>
+        <span class="hint">Mouse wheel = zoom · drag = move</span><span class="hint" id="zlabel"></span>
+      </div>
+      <div id="erdwrap"><div id="stage"><div class="mermaid" id="erd">
+erDiagram
+  DIM_PATIENT ||--o{ FACT_DIAGNOSIS : has
+  DIM_SEX ||--o{ DIM_PATIENT : classifies
+  DIM_RACE ||--o{ DIM_PATIENT : classifies
+  DIM_ETHNICITY ||--o{ DIM_PATIENT : classifies
+  DIM_DIAGNOSISYEAR ||--o{ FACT_DIAGNOSIS : in
+  DIM_AGEGROUP ||--o{ FACT_DIAGNOSIS : in
+  DIM_LEUKEMIATYPE ||--o{ FACT_DIAGNOSIS : of
+  DIM_DIAGNOSTICCONFIRMATION ||--o{ FACT_DIAGNOSIS : by
+  DIM_TREATMENT ||--o{ FACT_DIAGNOSIS : received
+  DIM_OUTCOME |o--o{ FACT_DIAGNOSIS : resulted
+  DIM_MARITALSTATUS ||--o{ FACT_DIAGNOSIS : at
+  DIM_REPORTINGSOURCE ||--o{ FACT_DIAGNOSIS : from
+  DIM_COCSTATUS ||--o{ FACT_DIAGNOSIS : at
+  DIM_INCOME ||--o{ FACT_DIAGNOSIS : in
+  DIM_RURALURBAN ||--o{ FACT_DIAGNOSIS : in
+  FACT_DIAGNOSIS ||--o| APP_PREDICTION : predicted
+  APP_PREDICTION ||--|{ APP_PREDICTIONHORIZON : has
+  FACT_DIAGNOSIS {
+    int DiagnosisKey PK
+    int PatientKey FK
+    smallint YearKey FK
+    tinyint AgeGroupKey FK
+    smallint LeukemiaTypeKey FK
+    tinyint DiagConfirmKey FK
+    smallint TreatmentKey FK
+    smallint OutcomeKey FK
+    tinyint MaritalKey FK
+    tinyint SourceKey FK
+    tinyint CoCKey FK
+    tinyint IncomeKey FK
+    tinyint RuralUrbanKey FK
+    smallint AgeYears
+    smallint SurvivalMonths
+    smallint DaysToTreatment
+    tinyint TumorCount
+    bit IsDead
+    bit IsCancerDeath
+    nvarchar RecordSource
+  }
+  DIM_PATIENT {
+    int PatientKey PK
+    nvarchar PatientID
+    tinyint SexKey FK
+    tinyint RaceKey FK
+    tinyint EthnicityKey FK
+  }
+  DIM_SEX {
+    tinyint SexKey PK
+    nvarchar Sex
+  }
+  DIM_RACE {
+    tinyint RaceKey PK
+    nvarchar RaceDetailed
+    nvarchar RaceGroup4
+    nvarchar RaceGroup3
+  }
+  DIM_ETHNICITY {
+    tinyint EthnicityKey PK
+    nvarchar RaceOrigin
+  }
+  DIM_AGEGROUP {
+    tinyint AgeGroupKey PK
+    nvarchar AgeGroup
+    tinyint SortOrder
+    nvarchar BroadGroup
+  }
+  DIM_DIAGNOSISYEAR {
+    smallint YearKey PK
+    nvarchar Decade
+    nvarchar Era
+  }
+  DIM_LEUKEMIATYPE {
+    smallint LeukemiaTypeKey PK
+    nvarchar HistCode
+    nvarchar SiteRecode2008
+    nvarchar SiteRecode2023
+    nvarchar LymphoidRecode2021
+    nvarchar LineageGroup
+  }
+  DIM_DIAGNOSTICCONFIRMATION {
+    tinyint DiagConfirmKey PK
+    nvarchar DiagConfirm
+  }
+  DIM_TREATMENT {
+    smallint TreatmentKey PK
+    nvarchar Chemo
+    nvarchar Radiation
+    nvarchar NoSurgeryReason
+    nvarchar SurgeryCode
+  }
+  DIM_OUTCOME {
+    smallint OutcomeKey PK
+    nvarchar VitalStatus
+    nvarchar CauseSpecificDeath
+    nvarchar OtherCauseDeath
+    nvarchar CODSite
+  }
+  DIM_MARITALSTATUS {
+    tinyint MaritalKey PK
+    nvarchar MaritalStatus
+  }
+  DIM_REPORTINGSOURCE {
+    tinyint SourceKey PK
+    nvarchar ReportingSource
+  }
+  DIM_COCSTATUS {
+    tinyint CoCKey PK
+    nvarchar CoCFlag
+  }
+  DIM_INCOME {
+    tinyint IncomeKey PK
+    nvarchar IncomeBand
+    tinyint SortOrder
+  }
+  DIM_RURALURBAN {
+    tinyint RuralUrbanKey PK
+    nvarchar RuralUrban
+    tinyint SortOrder
+    bit IsMetro
+  }
+  APP_PREDICTION {
+    int PredictionKey PK
+    int DiagnosisKey FK
+    nvarchar PredictedClass
+    nvarchar EstimatedSurvival
+    nvarchar ModelVersion
+    datetime2 PredictedAt
+  }
+  APP_PREDICTIONHORIZON {
+    int PredictionKey PK
+    smallint HorizonMonths PK
+    decimal ProbabilityDeath
+  }
+      </div></div></div>
+    </div>
+  </div></section>
+</main>
+
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/mermaid.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const PAL = () => [1,2,3,4,5,6,7,8].map(i => css('--c' + i));
+const num = v => Number(v).toLocaleString();
+const pct = v => Number(v).toFixed(1) + '%';
+const short = s => s.replace(' Leukemia','').replace('Chronic','Chr.').replace('Lymphocytic','Lymph.').replace('Myeloid','Myel.');
+
+/* ---------- data access (each dataset is fetched once, errors are shown in the page) ---------- */
+const cache = {};
+const get = name => cache[name] || (cache[name] = fetch('/api/dash/' + name)
+  .then(r => { if (!r.ok) throw new Error(name + ': HTTP ' + r.status); return r.json(); })
+  .then(d => { if (!Array.isArray(d)) throw new Error(name + ': ' + (d.error || 'unexpected data')); return d; }));
+const many = (...names) => Promise.all(names.map(get));
+
+/* ---------- chart helpers ---------- */
+Chart.defaults.font.family = 'system-ui,"Segoe UI",sans-serif';
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.color = '#6f768a';
+Chart.defaults.borderColor = '#efeadf';
+Chart.defaults.plugins.tooltip.backgroundColor = '#1f2a44';
+Chart.defaults.plugins.tooltip.padding = 10;
+Chart.defaults.plugins.tooltip.cornerRadius = 8;
+Chart.defaults.plugins.legend.labels.usePointStyle = true;
+
+function chart(id, cfg){ const el = $('#' + id); if (el._c) el._c.destroy(); el._c = new Chart(el, cfg); }
+function kpis(el, items){
+  const accents = ['--c1','--gold','--c2','--c4','--c5','--c6','--c3','--c8'];
+  $(el).innerHTML = items.map(([l,v,s], i) => `<div class="kpi" style="--a:${css(accents[i % accents.length])}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s || ''}</div></div>`).join('');
+}
+function bar(id, labels, datasets, o = {}){
+  datasets.forEach(d => { d.borderRadius = 6; d.maxBarThickness = 34; });
+  chart(id, { type:'bar', data:{ labels, datasets }, options:{
+    indexAxis: o.h ? 'y' : 'x',
+    plugins:{ legend:{ display: datasets.length > 1 } },
+    scales:{
+      x:{ stacked:!!o.stack, grid:{ display: !o.h }, ticks:{ callback: o.h ? undefined : function(v){ const l = this.getLabelForValue(v); return l.length > 16 ? l.slice(0,15) + '…' : l; } } },
+      y:{ stacked:!!o.stack, beginAtZero:true, grid:{ display: !!o.h ? false : true }, ticks:{ callback: o.h ? function(v){ const l = this.getLabelForValue(v); return l.length > 32 ? l.slice(0,31) + '…' : l; } : undefined } }
+    } } });
+}
+function comboChart(id, labels, barLabel, barData, barColor, lineLabel, lineData){
+  chart(id, { data:{ labels, datasets:[
+    { type:'bar', label:barLabel, data:barData, backgroundColor:barColor, borderRadius:6, maxBarThickness:30, yAxisID:'y' },
+    { type:'line', label:lineLabel, data:lineData, borderColor:css('--bad'), backgroundColor:css('--bad'), pointRadius:3, tension:.35, yAxisID:'y1' } ] },
+    options:{ scales:{ y:{ beginAtZero:true }, y1:{ position:'right', min:0, max:100, grid:{ drawOnChartArea:false } } } } });
+}
+const lineOpts = { plugins:{ legend:{ display:false } }, scales:{ y:{ beginAtZero:false } } };
+function lineChart(id, labels, data, color){
+  chart(id, { type:'line', data:{ labels, datasets:[{ data, borderColor:color, backgroundColor:color + '22', fill:true, tension:.35, pointRadius:2.5 }] }, options:lineOpts });
+}
+function doughnut(id, labels, data){
+  chart(id, { type:'doughnut', data:{ labels, datasets:[{ data, backgroundColor:PAL().concat(css('--muted')), borderColor:'#fff', borderWidth:2 }] },
+    options:{ cutout:'62%', plugins:{ legend:{ position:'bottom', labels:{ boxWidth:10, font:{ size:11 } } } } } });
+}
+const hbar = (id, rows, color, label = 'Mortality %', field = 'MortalityPct') => bar(id, rows.map(r => r.Label), [{ label, data: rows.map(r => r[field]), backgroundColor: color }], { h:1 });
+
+/* ---------- section builders (run when a tab is first opened) ---------- */
+const builders = {
+  async s1(){
+    const [[k], y, t] = await many('kpi', 'by_year', 'by_type'); const col = PAL();
+    kpis('#k1', [['Total cases', num(k.TotalCases), `${k.FirstYear}–${k.LastYear}`], ['Unique patients', num(k.UniquePatients), 'some have several tumours'],
+      ['Mortality', pct(k.MortalityPct), 'all causes'], ['Cancer-specific mortality', pct(k.CancerSpecificMortalityPct), 'died of leukemia'],
+      ['Other-cause mortality', pct(k.OtherCauseMortalityPct), 'died of something else'], ['5-year survival', pct(k.FiveYearSurvivalPct), 'diagnosed up to 2018'],
+      ['Median survival', k.MedianSurvivalMonths + ' mo', 'observed follow-up'], ['Avg age at diagnosis', k.AvgAgeAtDiagnosis + ' y', '']]);
+    comboChart('ch_year', y.map(r => r.DxYear), 'Cases', y.map(r => r.Cases), col[0], 'Mortality %', y.map(r => r.MortalityPct));
+    const total = t.reduce((a, r) => a + r.Cases, 0);       // Case mix: horizontal bars (9 categories are too many for a doughnut)
+    bar('ch_mix', t.map(r => short(r.Label)), [{ label:'Share of cases %', data:t.map(r => +(r.Cases / total * 100).toFixed(1)), backgroundColor:col[2] }], { h:1 });
+    lineChart('ch_age_year', y.map(r => r.DxYear), y.map(r => r.AvgAge), col[1]);
+    lineChart('ch_chemo_year', y.map(r => r.DxYear), y.map(r => r.ChemoPct), col[4]);
+  },
+
+  async s2(){
+    const [[k], t, m, ty] = await many('kpi', 'by_type', 'milestones', 'type_by_year');
+    const lineage = await get('by_lineage').catch(() => []); const col = PAL();
+    const big = t.filter(r => r.Cases > 500);
+    const top = [...t].sort((a,b) => b.Cases - a.Cases)[0];
+    const deadly = [...big].sort((a,b) => b.MortalityPct - a.MortalityPct)[0];
+    const youngest = [...big].sort((a,b) => a.AvgAge - b.AvgAge)[0];
+    const best = [...m].filter(r => r.Cases > 500).sort((a,b) => b.Alive5Y - a.Alive5Y)[0];
+    const share = n => { const r = lineage.find(x => x.Label === n); return r ? pct(r.Cases / k.TotalCases * 100) : '–'; };
+    kpis('#k2', [['Leukemia types', k.LeukemiaTypes, 'categories in the registry'], ['Most common', short(top.Label), pct(top.Cases / k.TotalCases * 100) + ' of all cases'],
+      ['Highest mortality', short(deadly.Label), pct(deadly.MortalityPct)], ['Best 5-year survival', short(best.Label), pct(best.Alive5Y)],
+      ['Youngest type', short(youngest.Label), youngest.AvgAge + ' y on average'], ['Lymphoid share', share('Lymphoid'), 'myeloid ' + share('Myeloid')]]);
+    bar('ch_type_cases', t.map(r => r.Label), [{ label:'Cases', data:t.map(r => r.Cases), backgroundColor:col[0] }], { h:1 });
+    bar('ch_type_mort', t.map(r => r.Label), [
+      { label:'Died of leukemia %', data:t.map(r => r.CancerDeathPct), backgroundColor:css('--bad') },
+      { label:'Died of other causes %', data:t.map(r => +(r.MortalityPct - r.CancerDeathPct).toFixed(2)), backgroundColor:col[6] }], { h:1, stack:1 });
+    bar('ch_milestones', m.map(r => r.Label), [
+      { label:'1 year', data:m.map(r => r.Alive1Y), backgroundColor:col[1] }, { label:'3 years', data:m.map(r => r.Alive3Y), backgroundColor:col[5] },
+      { label:'5 years', data:m.map(r => r.Alive5Y), backgroundColor:col[0] }], { h:1 });
+    bar('ch_type_age', t.map(r => r.Label), [{ label:'Average age', data:t.map(r => r.AvgAge), backgroundColor:col[4] }], { h:1 });
+    const names = t.slice(0, 4).map(r => r.Label), years = [...new Set(ty.map(r => r.DxYear))];
+    chart('ch_type_year', { type:'line', data:{ labels:years, datasets:names.map((n, i) => ({ label:n, borderColor:col[i], backgroundColor:col[i], tension:.35, pointRadius:2.5,
+      data: years.map(yy => (ty.find(r => r.DxYear == yy && r.LeukemiaType == n) || { Cases:0 }).Cases) })) } });
+  },
+
+  async s3(){
+    const [[k], a, sex, race, inc, rural, mar] = await many('kpi', 'by_age', 'by_sex', 'by_race', 'by_income', 'by_rural', 'by_marital'); const col = PAL();
+    const known = inc.filter(r => !r.Label.startsWith('Unknown'));
+    const gap = Math.max(...known.map(r => r.MortalityPct)) - Math.min(...known.map(r => r.MortalityPct));
+    const sx = Object.fromEntries(sex.map(r => [r.Label, r]));
+    kpis('#k3', [['Average age', k.AvgAgeAtDiagnosis + ' y', ''], ['Seniors (65+)', pct(k.SeniorSharePct), 'of cases'], ['Children (0–14)', pct(k.ChildSharePct), 'of cases'],
+      ['Male', pct(k.MalePct), 'of cases'], ['Mortality M / F', pct(sx.Male.MortalityPct) + ' / ' + pct(sx.Female.MortalityPct), ''],
+      ['Income gap in mortality', gap.toFixed(1) + ' pts', 'highest vs lowest band'], ['Metropolitan residents', pct(k.MetroResidentPct), 'live in metro counties'], ['Married', pct(k.MarriedPct), 'at diagnosis']]);
+    comboChart('ch_age', a.map(r => r.Label.replace(' years','')), 'Cases', a.map(r => r.Cases), col[0], 'Mortality %', a.map(r => r.MortalityPct));
+    comboChart('ch_sex', sex.map(r => r.Label), 'Cases', sex.map(r => r.Cases), col[1], 'Mortality %', sex.map(r => r.MortalityPct));
+    hbar('ch_race', race, col[3]); hbar('ch_income', inc, col[2]); hbar('ch_rural', rural, col[5]); hbar('ch_marital', mar, col[4]);
+  },
+
+  async s4(){
+    const [[k], ch, rad, ttt, src, cod] = await many('kpi', 'by_chemo', 'by_radiation', 'by_ttt', 'by_source', 'causes'); const col = PAL();
+    kpis('#k4', [['Chemotherapy', pct(k.ChemoPct), 'of cases'], ['Radiation', pct(k.RadiationPct), 'of cases'], ['Median days to treatment', k.MedianDaysToTreatment, 'when recorded'],
+      ['Died within 1 month', pct(k.DeathWithin1MonthPct), 'of all cases'], ['Lab-confirmed', pct(k.LabConfirmedPct), 'diagnosis'], ['Multiple tumours', pct(k.MultipleTumorPct), 'patients with 2+']]);
+    const types = [...new Set(ch.map(r => r.LeukemiaType))];
+    const pick = (n, yes) => (ch.find(r => r.LeukemiaType == n && (r.Chemo === 'Yes') === yes) || {}).MortalityPct;
+    bar('ch_chemo', types, [{ label:'Chemotherapy', data:types.map(n => pick(n, true)), backgroundColor:col[0] }, { label:'No / unknown', data:types.map(n => pick(n, false)), backgroundColor:col[2] }], { h:1 });
+    const top5 = rad.slice(0, 5); doughnut('ch_rad', top5.map(r => r.Label), top5.map(r => r.Cases));
+    bar('ch_ttt', ttt.map(r => r.Label), [{ label:'Mortality %', data:ttt.map(r => r.MortalityPct), backgroundColor:col[2] }]);
+    hbar('ch_src', src, col[7]);
+    bar('ch_cod', cod.map(r => r.Label), [{ label:'Deaths', data:cod.map(r => r.Deaths), backgroundColor:css('--bad') }], { h:1 });
+  },
+
+  async s5(){ await initPredictor(); },
+  async s6(){ await Promise.all([loadModelCard(), renderErd()]); }
+};
+
+/* ---------- tab navigation: build a tab the first time it is opened ---------- */
+const built = {};
+async function openTab(id){
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.s === id));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  if (built[id]) return;
+  built[id] = true;
+  try { await builders[id](); }
+  catch (e) {
+    built[id] = false;
+    console.error(e);
+    const sec = $('#' + id); sec.querySelectorAll('.err').forEach(n => n.remove());
+    sec.insertAdjacentHTML('afterbegin', `<div class="err"><b>Could not load this section.</b> ${e.message}<br>Make sure the newest <code>app/server.py</code> is the one running (close old terminals / use another port) and SQL Server is reachable.</div>`);
+  }
+}
+$('#nav').onclick = e => { const b = e.target.closest('button'); if (b) openTab(b.dataset.s); };
+
+/* ---------- risk predictor ---------- */
+const FIELDS = [['age','Age at diagnosis (years)','number'],['sex','Sex','sel'],['race','Race','sel'],['ethnicity','Race / origin group','sel'],['type','Leukemia type','sel'],
+  ['confirm','Diagnostic confirmation','sel'],['chemo','Chemotherapy','sel',['Yes','No/Unknown']],['radiation','Radiation','sel'],['marital','Marital status','sel'],
+  ['income','Household income band','sel'],['rural','County type','sel'],['tumors','Number of tumours','number']];
+let TESTS = [];
+
+const horizonLabel = m => m < 12 ? `${m} month${m > 1 ? 's' : ''}` : `${m / 12} year${m > 12 ? 's' : ''}`;
+const riskPill = p => `<span class="pill ${p >= .8 ? 'h' : p >= .5 ? 'm' : 'l'}">${(p * 100).toFixed(0)}%</span>`;
+
+async function initPredictor(){
+  const o = await fetch('/api/options').then(r => r.json());
+  $('#pf').innerHTML = FIELDS.map(([id, l, t, fixed]) => t === 'number'
+    ? `<label>${l}<input id="f_${id}" type="number" required min="${id === 'age' ? 0 : 1}" max="${id === 'age' ? 120 : 20}" value="${id === 'age' ? 60 : 1}"></label>`
+    : `<label>${l}<select id="f_${id}">${(fixed || o[id]).map(v => `<option>${v}</option>`).join('')}</select></label>`).join('');
+  $('#f_chemo').value = 'Yes';
+  await Promise.all([loadRecent(), loadTests()]);
+}
+function readForm(){ const b = {}; FIELDS.forEach(([id]) => b[id] = $('#f_' + id).value); return b; }
+function fillForm(input){ FIELDS.forEach(([id]) => { if (input[id] !== undefined) $('#f_' + id).value = input[id]; }); }
+
+function showResult(d){
+  const box = $('#res'); box.style.display = 'block';
+  if (d.error){ box.className = 'result'; box.textContent = 'Error: ' + d.error; return; }
+  const p = d.probability * 100, hi = d.risk === 'High risk'; box.className = 'result ' + (hi ? 'high' : 'low');
+  const rows = Object.entries(d.horizons).map(([m, v]) => [+m, v * 100]).sort((a, b) => a[0] - b[0]);
+  box.innerHTML = `<div class="big" style="color:${hi ? 'var(--bad)' : 'var(--ok)'}">${d.estimate}</div>
+    <div style="margin:4px 0 12px">5-year death probability: <b>${p.toFixed(1)}%</b> · overall: <b>${d.risk}</b></div>
+    ${rows.map(([m, v]) => `<div style="display:flex;gap:12px;align-items:center;font-size:13px"><span style="width:80px">${horizonLabel(m)}</span><div class="bar" style="flex:1;margin:4px 0"><b style="width:${v}%;background:${v >= 50 ? 'var(--bad)' : 'var(--ok)'}"></b></div><span style="width:46px;text-align:right">${v.toFixed(0)}%</span></div>`).join('')}
+    <div style="color:var(--muted);font-size:13px;margin-top:10px">${d.saved === false ? 'Not saved (test mode).' : `Saved to the database as patient <b>${d.patient_id}</b> (diagnosis #${d.diagnosis_key}).`}</div>`;
+}
+$('#pf').onsubmit = async e => {
+  e.preventDefault(); $('#pbtn').disabled = true;
+  const r = await fetch('/api/predict', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(readForm()) });
+  const d = await r.json(); $('#pbtn').disabled = false; showResult(d); loadRecent();
+};
+async function loadRecent(){
+  const r = await fetch('/api/predictions').then(r => r.json());
+  $('#recent').innerHTML = r.length
+    ? `<table><tr><th>Time</th><th>Patient</th><th>Age</th><th>Type</th><th>Chemo</th><th>Result</th><th>Estimate</th><th>P(death 5y)</th></tr>${r.map(x => `<tr><td>${x.PredictedAt.slice(0,19).replace('T',' ')}</td><td>${x.PatientID}</td><td>${x.AgeYears}</td><td>${x.LeukemiaType}</td><td>${x.Chemo}</td><td><span class="pill ${x.PredictedClass === 'High risk' ? 'h' : 'l'}">${x.PredictedClass}</span></td><td>${x.EstimatedSurvival}</td><td>${(x.Prob5Y * 100).toFixed(1)}%</td></tr>`).join('')}</table>`
+    : '<p>No predictions yet.</p>';
+}
+
+/* ---------- 20 ready-made test patients ---------- */
+async function loadTests(){
+  TESTS = await fetch('/api/testcases').then(r => r.json());
+  $('#tests').innerHTML = `<tr><th>#</th><th>Patient</th><th>Age / sex</th><th>Chemo</th><th>Expected</th><th>5-year risk (expected)</th><th>Live model result</th><th></th></tr>` +
+    TESTS.map(t => `<tr id="t${t.id}"><td>${t.id}</td><td><b>${t.title}</b><br><span class="metric-note">${t.input.type}</span></td><td>${t.input.age} · ${t.input.sex}</td><td>${t.input.chemo === 'Yes' ? 'Yes' : 'No'}</td>
+      <td>${t.expected.estimate.replace('Likely ', '')}</td><td>${riskPill(t.expected.p5y)}</td><td class="live">–</td><td><button class="btn ghost sm" data-load="${t.id}">Load</button></td></tr>`).join('');
+}
+$('#tests').onclick = e => {
+  const b = e.target.closest('[data-load]'); if (!b) return;
+  const t = TESTS.find(x => x.id == b.dataset.load); fillForm(t.input); $('#res').style.display = 'none';
+  $('#pf').scrollIntoView({ behavior:'smooth', block:'start' });
+};
+$('#runall').onclick = async () => {
+  const btn = $('#runall'); btn.disabled = true; let ok = 0;
+  for (const t of TESTS) {
+    const d = await fetch('/api/predict', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ ...t.input, save:false }) }).then(r => r.json());
+    const cell = $(`#t${t.id} .live`);
+    if (d.error){ cell.textContent = 'Error: ' + d.error; continue; }
+    const same = d.estimate === t.expected.estimate; if (same) ok++;
+    cell.innerHTML = `${same ? '✓' : '≠'} ${d.estimate.replace('Likely ', '')} · ${riskPill(d.probability)}`;
+  }
+  btn.disabled = false; $('#runinfo').textContent = `${ok} of ${TESTS.length} match the expected result (nothing was saved).`;
+};
+
+/* ---------- model card ---------- */
+async function loadModelCard(){
+  const m = await fetch('/api/model').then(r => r.json()); const H = m.horizons, keys = Object.keys(H).sort((a, b) => a - b), l = H['60'];
+  kpis('#k6', [['5-yr test accuracy', pct(l.test_accuracy * 100), 'unseen patients'], ['5-yr train accuracy', pct(l.train_accuracy * 100), 'gap ' + ((l.train_accuracy - l.test_accuracy) * 100).toFixed(2) + ' pts · no over-fit'],
+    ['5-yr CV accuracy', pct(l.cv_accuracy * 100), '± ' + (l.cv_std * 100).toFixed(2)], ['5-yr ROC AUC', l.auc.toFixed(3), ''],
+    ['Training rows', num(m.n_train), 'test: ' + num(m.n_test)], ['Horizons', keys.length, '1, 6, 12, 24, 36, 60 months']]);
+  $('#mt').innerHTML = '<tr><th>Death within</th><th>Test accuracy</th><th>Train accuracy</th><th>“Everyone survives” baseline</th><th>Balanced accuracy</th><th>AUC</th></tr>' +
+    keys.map(k => `<tr><td>${k} months</td><td><b>${pct(H[k].test_accuracy * 100)}</b></td><td>${pct(H[k].train_accuracy * 100)}</td><td>${pct(H[k].majority_baseline * 100)}</td><td>${pct(H[k].balanced_accuracy * 100)}</td><td>${H[k].auc.toFixed(3)}</td></tr>`).join('');
+}
+
+/* ---------- ERD: render once, then zoom / pan / hover ---------- */
+/* configure right away so Mermaid does NOT auto-render the hidden diagram on page load */
+mermaid.initialize({ startOnLoad:false, theme:'base', securityLevel:'loose',
+  themeVariables:{ fontFamily:'system-ui,Segoe UI,sans-serif', fontSize:'17px', primaryColor:'#fbf6ea', primaryBorderColor:'#b8935a', primaryTextColor:'#1f2a44',
+    lineColor:'#7b86a0', secondaryColor:'#eef3f9', tertiaryColor:'#ffffff', attributeBackgroundColorOdd:'#ffffff', attributeBackgroundColorEven:'#f7f2e6' },
+  er:{ useMaxWidth:false, fontSize:16, entityPadding:18, minEntityWidth:170, layoutDirection:'TB' } });
+
+const erd = { k:1, x:20, y:20, ready:false, touched:false };
+let ERD_SRC = '';
+const wrap = $('#erdwrap'), stage = $('#stage');
+function erdApply(){ /* every user action calls this through erdZoom / drag */ stage.style.transform = `translate(${erd.x}px,${erd.y}px) scale(${erd.k})`; $('#zlabel').textContent = Math.round(erd.k * 100) + ' %'; }
+function erdZoom(factor, cx, cy){
+  const nk = Math.min(6, Math.max(.2, erd.k * factor));
+  erd.x = cx - (cx - erd.x) * nk / erd.k; erd.y = cy - (cy - erd.y) * nk / erd.k; erd.k = nk; erdApply();
+}
+function erdSize(){ const vb = stage.querySelector('svg').viewBox.baseVal; return { w: vb.width, h: vb.height }; }
+function erdFit(){
+  if (!stage.querySelector('svg')) return;
+  const { w, h } = erdSize();
+  erd.k = Math.min(wrap.clientWidth / w, wrap.clientHeight / h) * .96; erd.x = (wrap.clientWidth - w * erd.k) / 2; erd.y = (wrap.clientHeight - h * erd.k) / 2; erdApply();
+}
+/* zoom in on one table (matched by name) so the diagram opens big and readable */
+function erdFocus(name, k){
+  const node = [...stage.querySelectorAll('g[id^="entity-"]')].find(g => g.id.startsWith('entity-' + name + '-'));
+  if (!node){ erdFit(); return; }
+  const m = node.transform.baseVal.numberOfItems ? node.transform.baseVal.consolidate().matrix : { e:0, f:0 };   // position inside the drawing
+  const box = node.getBBox();
+  const cx = m.e + box.x + box.width / 2, cy = m.f + box.y + box.height / 2;                                      // centre in diagram units
+  erd.k = k; erd.x = wrap.clientWidth / 2 - cx * k; erd.y = wrap.clientHeight / 2 - cy * k; erdApply();
+}
+async function renderErd(){
+  if (erd.ready) return; erd.ready = true;
+  ERD_SRC = $('#erd').textContent;          // keep the text: Mermaid replaces it with the drawing
+  await mermaid.run({ nodes:[$('#erd')] });
+  const svg = stage.querySelector('svg'), vb = svg.viewBox.baseVal;
+  svg.setAttribute('width', vb.width); svg.setAttribute('height', vb.height); svg.style.maxWidth = 'none';   // natural size, never shrunk
+  setupErdInteraction();
+  erdFocus('FACTDIAGNOSIS', .8);
+  // keep the opening view centred while the page layout is still settling or the window is resized (until the user moves the diagram)
+  new ResizeObserver(() => { if (!erd.touched && wrap.clientWidth > 0) erdFocus('FACTDIAGNOSIS', .8); }).observe(wrap);
+}
+function setupErdInteraction(){
+  const svg = stage.querySelector('svg');
+  const nodes = [...svg.querySelectorAll('g[id^="entity-"]')];
+  const nameOf = g => (g.id.match(/^entity-([A-Z]+)-/) || [])[1];
+  // relationships are drawn in the same order they are written in the diagram text
+  const pairs = [...ERD_SRC.matchAll(/^\s*([A-Z_]+)\s+[|o}{]+--[|o}{]+\s+([A-Z_]+)\s*:/gm)].map(m => [m[1].replace(/_/g, ''), m[2].replace(/_/g, '')]);
+  const paths = [...svg.querySelectorAll('path.relationshipLine')];
+  const edges = paths.map((el, i) => ({ el, a:(pairs[i] || [])[0], b:(pairs[i] || [])[1] }));
+  nodes.forEach(g => {
+    g.addEventListener('mouseenter', () => {
+      const me = nameOf(g), linked = new Set([me]);
+      edges.forEach(e => { if (e.a === me || e.b === me){ linked.add(e.a); linked.add(e.b); e.el.classList.add('erd-edge-hl'); } });
+      nodes.forEach(n => n.classList.toggle('erd-dim', !linked.has(nameOf(n))));
+      g.classList.add('erd-hl');
+    });
+    g.addEventListener('mouseleave', () => {
+      nodes.forEach(n => n.classList.remove('erd-dim', 'erd-hl')); edges.forEach(e => e.el.classList.remove('erd-edge-hl'));
+    });
+  });
+}
+wrap.addEventListener('wheel', e => { e.preventDefault(); erd.touched = true; const r = wrap.getBoundingClientRect(); erdZoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive:false });
+let drag = null;
+const onTable = e => !!e.target.closest('g[id^="entity-"]');
+wrap.addEventListener('contextmenu', e => { if (!onTable(e)) e.preventDefault(); });          // right-click on the background: nothing opens
+wrap.addEventListener('mousedown', e => { if (!onTable(e)) window.getSelection().removeAllRanges(); });   // click outside the tables: clear any selection
+wrap.addEventListener('pointerdown', e => { if (onTable(e) || e.button !== 0) return; erd.touched = true; drag = { sx:e.clientX, sy:e.clientY, x:erd.x, y:erd.y }; wrap.classList.add('drag'); wrap.setPointerCapture(e.pointerId); });
+wrap.addEventListener('pointermove', e => { if (!drag) return; erd.x = drag.x + e.clientX - drag.sx; erd.y = drag.y + e.clientY - drag.sy; erdApply(); });
+wrap.addEventListener('pointerup', () => { drag = null; wrap.classList.remove('drag'); });
+$('#zin').onclick = () => { erd.touched = true; }; $('#zin').addEventListener('click', () => erdZoom(1.3, wrap.clientWidth / 2, wrap.clientHeight / 2));
+$('#zout').onclick = () => { erd.touched = true; erdZoom(1 / 1.3, wrap.clientWidth / 2, wrap.clientHeight / 2); };
+$('#zfit').onclick = () => { erd.touched = true; erdFit(); };
+$('#z100').onclick = () => { erd.touched = true; erdFocus('FACTDIAGNOSIS', 1); };
+$('#zfull').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else wrap.requestFullscreen(); };
+document.addEventListener('fullscreenchange', () => setTimeout(erdFit, 150));
+
+openTab('s1');
+</script>
+</body></html>

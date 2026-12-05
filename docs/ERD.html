@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LeukemiaDW - ERD</title>
+<style>
+ html,body{height:100%;margin:0;font:14px system-ui,sans-serif;background:#f7f5f0;color:#1f2a44}
+ body{display:flex;flex-direction:column}
+ header{padding:10px 16px;background:#fff;border-bottom:1px solid #d8d0be;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+ h1{font:700 18px Georgia,serif;margin:0 12px 0 0}
+ button{font:inherit;padding:5px 12px;border:1px solid #d8d0be;border-radius:8px;background:#fff;cursor:pointer}
+ button:hover{background:#f4ecdc}
+ .hint{color:#6f768a;font-size:12.5px}
+ #wrap{flex:1;position:relative;overflow:hidden;cursor:grab;user-select:none;background:radial-gradient(circle at 1px 1px,#e8e2d4 1px,transparent 0) 0 0/22px 22px,#fffdf9}
+ #wrap.drag{cursor:grabbing}
+ #stage{position:absolute;left:0;top:0;transform-origin:0 0}
+ #stage svg{max-width:none!important}
+ #stage g[id^="entity-"]{user-select:text;cursor:text}
+</style></head><body>
+<header><h1>LeukemiaDW - entity-relationship diagram</h1>
+ <button id="zin">+ Zoom in</button><button id="zout">- Zoom out</button><button id="zfit">Fit all</button><button id="z100">100 %</button><button id="zprint" title="Use the browser print dialog and choose Save as PDF">Print / PDF</button>
+ <span class="hint">Mouse wheel = zoom, drag = move</span><span class="hint" id="zl"></span></header>
+<div id="wrap"><div id="stage"><div class="mermaid" id="erd">
+erDiagram
+  FACT_DIAGNOSIS ||--o{ APP_PREDICTION : "DiagnosisKey"
+  APP_PREDICTION ||--o{ APP_PREDICTIONHORIZON : "PredictionKey"
+  DIM_SITEGROUP ||--o{ DIM_LEUKEMIATYPE : "SiteGroupKey"
+  DIM_ETHNICITY ||--o{ DIM_PATIENT : "EthnicityKey"
+  DIM_RACE ||--o{ DIM_PATIENT : "RaceKey"
+  DIM_SEX ||--o{ DIM_PATIENT : "SexKey"
+  DIM_AGEGROUP ||--o{ FACT_DIAGNOSIS : "AgeGroupKey"
+  DIM_COCSTATUS ||--o{ FACT_DIAGNOSIS : "CoCKey"
+  DIM_DIAGNOSISYEAR ||--o{ FACT_DIAGNOSIS : "YearKey"
+  DIM_DIAGNOSTICCONFIRMATION ||--o{ FACT_DIAGNOSIS : "DiagConfirmKey"
+  DIM_INCOME ||--o{ FACT_DIAGNOSIS : "IncomeKey"
+  DIM_LEUKEMIATYPE ||--o{ FACT_DIAGNOSIS : "LeukemiaTypeKey"
+  DIM_MARITALSTATUS ||--o{ FACT_DIAGNOSIS : "MaritalKey"
+  DIM_OUTCOME |o--o{ FACT_DIAGNOSIS : "OutcomeKey"
+  DIM_PATIENT ||--o{ FACT_DIAGNOSIS : "PatientKey"
+  DIM_REPORTINGSOURCE ||--o{ FACT_DIAGNOSIS : "SourceKey"
+  DIM_RURALURBAN ||--o{ FACT_DIAGNOSIS : "RuralUrbanKey"
+  DIM_TREATMENT ||--o{ FACT_DIAGNOSIS : "TreatmentKey"
+  FACT_DIAGNOSIS {
+    int DiagnosisKey PK
+    int PatientKey FK
+    smallint YearKey FK
+    tinyint AgeGroupKey FK
+    smallint LeukemiaTypeKey FK
+    tinyint DiagConfirmKey FK
+    smallint TreatmentKey FK
+    smallint OutcomeKey FK
+    tinyint MaritalKey FK
+    tinyint SourceKey FK
+    tinyint CoCKey FK
+    tinyint IncomeKey FK
+    tinyint RuralUrbanKey FK
+    smallint AgeYears
+    smallint SurvivalMonths
+    smallint DaysToTreatment
+    tinyint TumorCount
+    bit IsDead
+    bit IsCancerDeath
+    nvarchar RecordSource
+    datetime2 CreatedAt
+  }
+  DIM_AGEGROUP {
+    tinyint AgeGroupKey PK
+    nvarchar AgeGroup
+    tinyint SortOrder
+    nvarchar BroadGroup
+  }
+  DIM_COCSTATUS {
+    tinyint CoCKey PK
+    nvarchar CoCFlag
+  }
+  DIM_DIAGNOSISYEAR {
+    smallint YearKey PK
+    nvarchar Decade
+    nvarchar Era
+  }
+  DIM_DIAGNOSTICCONFIRMATION {
+    tinyint DiagConfirmKey PK
+    nvarchar DiagConfirm
+  }
+  DIM_ETHNICITY {
+    tinyint EthnicityKey PK
+    nvarchar RaceOrigin
+  }
+  DIM_INCOME {
+    tinyint IncomeKey PK
+    nvarchar IncomeBand
+    tinyint SortOrder
+  }
+  DIM_LEUKEMIATYPE {
+    smallint LeukemiaTypeKey PK
+    nvarchar HistCode
+    nvarchar HistBehavior
+    nvarchar SiteRecode2008
+    nvarchar LymphoidRecode2021
+    tinyint SiteGroupKey FK
+  }
+  DIM_MARITALSTATUS {
+    tinyint MaritalKey PK
+    nvarchar MaritalStatus
+  }
+  DIM_OUTCOME {
+    smallint OutcomeKey PK
+    nvarchar VitalStatus
+    nvarchar CauseSpecificDeath
+    nvarchar OtherCauseDeath
+    nvarchar CODSite
+  }
+  DIM_PATIENT {
+    int PatientKey PK
+    nvarchar PatientID
+    tinyint SexKey FK
+    tinyint RaceKey FK
+    tinyint EthnicityKey FK
+  }
+  DIM_RACE {
+    tinyint RaceKey PK
+    nvarchar RaceDetailed
+    nvarchar RaceGroup4
+    nvarchar RaceGroup3
+  }
+  DIM_REPORTINGSOURCE {
+    tinyint SourceKey PK
+    nvarchar ReportingSource
+  }
+  DIM_RURALURBAN {
+    tinyint RuralUrbanKey PK
+    nvarchar RuralUrban
+    tinyint SortOrder
+    bit IsMetro
+  }
+  DIM_SEX {
+    tinyint SexKey PK
+    nvarchar Sex
+  }
+  DIM_SITEGROUP {
+    tinyint SiteGroupKey PK
+    nvarchar SiteRecode2023
+    nvarchar LineageGroup
+  }
+  DIM_TREATMENT {
+    smallint TreatmentKey PK
+    nvarchar Chemo
+    nvarchar Radiation
+    nvarchar NoSurgeryReason
+    nvarchar SurgeryCode
+  }
+  APP_PREDICTION {
+    int PredictionKey PK
+    int DiagnosisKey FK
+    nvarchar PredictedClass
+    nvarchar EstimatedSurvival
+    nvarchar ModelName
+    nvarchar ModelVersion
+    datetime2 PredictedAt
+  }
+  APP_PREDICTIONHORIZON {
+    int PredictionKey PK
+    smallint HorizonMonths PK
+    decimal ProbabilityDeath
+  }
+</div></div></div>
+<script src="../app/static/vendor/mermaid.min.js"></script>
+<script>
+ const $ = s => document.querySelector(s), wrap = $('#wrap'), stage = $('#stage'); let k = 1, x = 20, y = 20;
+ const apply = () => { stage.style.transform = `translate(${x}px,${y}px) scale(${k})`; $('#zl').textContent = Math.round(k * 100) + ' %'; };
+ const zoom = (f, cx, cy) => { const n = Math.min(6, Math.max(.05, k * f)); x = cx - (cx - x) * n / k; y = cy - (cy - y) * n / k; k = n; apply(); };
+ const fit = () => { const vb = stage.querySelector('svg').viewBox.baseVal; k = Math.min(wrap.clientWidth / vb.width, wrap.clientHeight / vb.height) * .97; x = (wrap.clientWidth - vb.width * k) / 2; y = (wrap.clientHeight - vb.height * k) / 2; apply(); };
+ mermaid.initialize({ startOnLoad: false, theme: 'base', securityLevel: 'loose',
+   themeVariables: { primaryColor: '#fbf6ea', primaryBorderColor: '#b8935a', primaryTextColor: '#1f2a44', lineColor: '#7b86a0', fontSize: '16px',
+                     attributeBackgroundColorOdd: '#ffffff', attributeBackgroundColorEven: '#f7f2e6' },
+   er: { useMaxWidth: false, fontSize: 16, entityPadding: 18, minEntityWidth: 170 } });
+ mermaid.run({ nodes: [$('#erd')] }).then(() => { const s = stage.querySelector('svg'), vb = s.viewBox.baseVal; s.setAttribute('width', vb.width); s.setAttribute('height', vb.height); fit(); });
+ wrap.addEventListener('wheel', e => { e.preventDefault(); const r = wrap.getBoundingClientRect(); zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+ let d = null;
+ wrap.addEventListener('pointerdown', e => { if (e.target.closest('g[id^="entity-"]') || e.button) return; d = { sx: e.clientX, sy: e.clientY, x, y }; wrap.classList.add('drag'); wrap.setPointerCapture(e.pointerId); });
+ wrap.addEventListener('pointermove', e => { if (d) { x = d.x + e.clientX - d.sx; y = d.y + e.clientY - d.sy; apply(); } });
+ wrap.addEventListener('pointerup', () => { d = null; wrap.classList.remove('drag'); });
+ wrap.addEventListener('contextmenu', e => { if (!e.target.closest('g[id^="entity-"]')) e.preventDefault(); });
+ $('#zin').onclick = () => zoom(1.3, wrap.clientWidth / 2, wrap.clientHeight / 2); $('#zout').onclick = () => zoom(1 / 1.3, wrap.clientWidth / 2, wrap.clientHeight / 2);
+ $('#zfit').onclick = fit; $('#z100').onclick = () => { k = 1; x = 20; y = 20; apply(); }; $('#zprint').onclick = () => { fit(); window.print(); };
+</script></body></html>

@@ -1,0 +1,32 @@
+{
+  "horizon_months": 60,
+  "summary": {
+    "test_accuracy": 0.7822266530650097,
+    "test_auc": 0.8658298630048196,
+    "brier_score": 0.14863951419042204,
+    "brier_score_of_always_guessing_the_average": 0.24991740458319794
+  },
+  "largest_calibration_gap": 0.010248235884788237,
+  "top_features": [
+    {
+      "feature": "LeukemiaType",
+      "auc_drop": 0.2085
+    },
+    {
+      "feature": "AgeYears",
+      "auc_drop": 0.1934
+    },
+    {
+      "feature": "Chemo",
+      "auc_drop": 0.0108
+    },
+    {
+      "feature": "MaritalStatus",
+      "auc_drop": 0.0041
+    },
+    {
+      "feature": "Sex",
+      "auc_drop": 0.0031
+    }
+  ]
+}
