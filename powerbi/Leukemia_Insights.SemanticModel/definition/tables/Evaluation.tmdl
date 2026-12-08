@@ -1,0 +1,43 @@
+table Evaluation
+	lineageTag: 22f4a75c-8033-4d9d-8699-353df976e96b
+
+	column test_accuracy
+		dataType: double
+		lineageTag: 734accfc-3a95-4eb7-9ef4-7f828bcab98d
+		summarizeBy: none
+		sourceColumn: test_accuracy
+
+	column test_auc
+		dataType: double
+		lineageTag: 249dc92e-c2d0-4981-b62c-6bfaa16ddf0f
+		summarizeBy: none
+		sourceColumn: test_auc
+
+	column brier_score
+		dataType: double
+		lineageTag: aa274307-a4cd-47fa-bca2-d1582dbe9681
+		summarizeBy: none
+		sourceColumn: brier_score
+
+	column brier_score_of_always_guessing_the_average
+		dataType: double
+		lineageTag: 14ffb0fd-0c45-4942-bc28-c33d65870eb2
+		summarizeBy: none
+		sourceColumn: brier_score_of_always_guessing_the_average
+
+	column largest_calibration_gap
+		dataType: double
+		lineageTag: ecb9f6e1-c5e8-4dda-b049-c0bc3adbbfb9
+		summarizeBy: none
+		sourceColumn: largest_calibration_gap
+
+	partition Evaluation = m
+		mode: import
+		source =
+				let
+				    Rows = (
+				let j=Json.Document(File.Contents("D:\Graduation_project\leukemia_project\ml\evaluation.json")) in Table.FromRecords({Record.Combine({j[summary],[largest_calibration_gap=j[largest_calibration_gap]]})})
+				    ),
+				    Typed = Table.TransformColumnTypes(Rows, {{"test_accuracy", type number}, {"test_auc", type number}, {"brier_score", type number}, {"brier_score_of_always_guessing_the_average", type number}, {"largest_calibration_gap", type number}}, "en-US")
+				in Typed
+

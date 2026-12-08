@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY24SU10",
+      "reportVersionAtImport": {
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
+      },
+      "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Leukemia_Medical_Theme.json",
+      "reportVersionAtImport": {
+        "visual": "1.8.95",
+        "report": "2.0.95",
+        "page": "1.3.95"
+      },
+      "type": "RegisteredResources"
+    }
+  },
+  "objects": {
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "ai.png",
+          "path": "ai.png",
+          "type": "Image"
+        },
+        {
+          "name": "balance.png",
+          "path": "balance.png",
+          "type": "Image"
+        },
+        {
+          "name": "blood_ambient_bg.gif",
+          "path": "blood_ambient_bg.gif",
+          "type": "Image"
+        },
+        {
+          "name": "blood_drop_logo.png",
+          "path": "blood_drop_logo.png",
+          "type": "Image"
+        },
+        {
+          "name": "care.png",
+          "path": "care.png",
+          "type": "Image"
+        },
+        {
+          "name": "clock.png",
+          "path": "clock.png",
+          "type": "Image"
+        },
+        {
+          "name": "drop.png",
+          "path": "drop.png",
+          "type": "Image"
+        },
+        {
+          "name": "heart.png",
+          "path": "heart.png",
+          "type": "Image"
+        },
+        {
+          "name": "Leukemia_Medical_Theme.json",
+          "path": "Leukemia_Medical_Theme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "people.png",
+          "path": "people.png",
+          "type": "Image"
+        },
+        {
+          "name": "scope.png",
+          "path": "scope.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useEnhancedTooltips": false
+  }
+}

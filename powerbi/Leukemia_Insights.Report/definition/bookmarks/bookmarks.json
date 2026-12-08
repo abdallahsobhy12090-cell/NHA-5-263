@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "RegistryPage1main"
+    },
+    {
+      "name": "RegistryPage1detail"
+    },
+    {
+      "name": "RegistryPage2main"
+    },
+    {
+      "name": "RegistryPage2detail"
+    },
+    {
+      "name": "RegistryPage3main"
+    },
+    {
+      "name": "RegistryPage3detail"
+    },
+    {
+      "name": "RegistryPage4main"
+    },
+    {
+      "name": "RegistryPage4detail"
+    },
+    {
+      "name": "RegistryPage5main"
+    },
+    {
+      "name": "RegistryPage5detail"
+    }
+  ]
+}

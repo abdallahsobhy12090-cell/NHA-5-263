@@ -1,0 +1,43 @@
+table 'Survival evaluation'
+	lineageTag: 8f143e14-de40-4f92-ab31-ba0d07a6890d
+
+	column patients_used
+		dataType: int64
+		lineageTag: b27c7b98-67b7-476c-8587-d3904f9fc3ef
+		summarizeBy: none
+		sourceColumn: patients_used
+
+	column cox_c_index_all_test
+		dataType: double
+		lineageTag: faf6ab64-30c8-45df-b298-aa7d65235206
+		summarizeBy: none
+		sourceColumn: cox_c_index_all_test
+
+	column cox_c_index_up_to_2018
+		dataType: double
+		lineageTag: b30f07cb-7b15-471e-9ac5-61f36c364b0b
+		summarizeBy: none
+		sourceColumn: cox_c_index_up_to_2018
+
+	column boosting_c_index_up_to_2018
+		dataType: double
+		lineageTag: f653def3-d529-4ae8-9fe0-8ae3dabd01d6
+		summarizeBy: none
+		sourceColumn: boosting_c_index_up_to_2018
+
+	column cox_calibration_max_gap_5y
+		dataType: double
+		lineageTag: ce3efe96-49bc-428f-ac46-50814335d86a
+		summarizeBy: none
+		sourceColumn: cox_calibration_max_gap_5y
+
+	partition 'Survival evaluation' = m
+		mode: import
+		source =
+				let
+				    Rows = (
+				Table.FromRecords({Json.Document(File.Contents("D:\Graduation_project\leukemia_project\ml\survival_report.json"))})
+				    ),
+				    Typed = Table.TransformColumnTypes(Rows, {{"patients_used", Int64.Type}, {"cox_c_index_all_test", type number}, {"cox_c_index_up_to_2018", type number}, {"boosting_c_index_up_to_2018", type number}, {"cox_calibration_max_gap_5y", type number}}, "en-US")
+				in Typed
+

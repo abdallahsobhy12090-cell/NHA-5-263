@@ -1,0 +1,16 @@
+table Followup
+	lineageTag: 240ff4ba-1721-4c53-8204-dbbc82dd5d3c
+
+	column Month
+		dataType: int64
+		lineageTag: 3300d619-2d04-4ee5-9274-723d5b4eabfe
+		summarizeBy: none
+		sourceColumn: Month
+
+	partition Followup = m
+		mode: import
+		source =
+				let
+				  Source = List.Numbers(0, List.Max({60, List.Max(List.RemoveNulls(Diagnosis[SurvivalMonths]), 0)}) + 1)
+				in Table.FromColumns({Source}, type table [Month=Int64.Type])
+

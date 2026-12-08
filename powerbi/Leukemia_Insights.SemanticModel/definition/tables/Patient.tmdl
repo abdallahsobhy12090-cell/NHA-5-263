@@ -1,0 +1,67 @@
+table Patient
+	lineageTag: bb732325-6dbf-4e2d-8b27-06990920b70f
+
+	column PatientKey
+		dataType: int64
+		lineageTag: 9afe6872-917d-4f6f-843e-a96c0ed73122
+		summarizeBy: none
+		sourceColumn: PatientKey
+
+	column PatientID
+		dataType: string
+		lineageTag: bfb96024-37c6-40bd-9233-d9c1afe633f0
+		summarizeBy: none
+		sourceColumn: PatientID
+
+	column SexKey
+		dataType: int64
+		lineageTag: 65db535a-7fda-467d-bd75-e0b6b88b8e4e
+		summarizeBy: none
+		sourceColumn: SexKey
+
+	column RaceKey
+		dataType: int64
+		lineageTag: ea97af66-a58c-4bf8-8149-eb0b31a12239
+		summarizeBy: none
+		sourceColumn: RaceKey
+
+	column EthnicityKey
+		dataType: int64
+		lineageTag: fe13cb64-9d45-4c20-a00b-76b3c8b9c2c2
+		summarizeBy: none
+		sourceColumn: EthnicityKey
+
+	column Sex
+		dataType: string
+		lineageTag: 12bafea8-5ba5-446a-9e82-b7f089a53711
+		summarizeBy: none
+		sourceColumn: Sex
+
+	column RaceDetailed
+		dataType: string
+		lineageTag: e965a963-c7ea-485e-b334-4747965b194d
+		summarizeBy: none
+		sourceColumn: RaceDetailed
+
+	column RaceGroup4
+		dataType: string
+		lineageTag: d79d2aa9-7fa9-4c14-84f1-892a256721ba
+		summarizeBy: none
+		sourceColumn: RaceGroup4
+
+	column RaceGroup3
+		dataType: string
+		lineageTag: f639cd47-4be0-4a6b-bd52-33cbf266d5ee
+		summarizeBy: none
+		sourceColumn: RaceGroup3
+
+	column RaceOrigin
+		dataType: string
+		lineageTag: e2c0cf45-6cdf-4c7f-8415-1996ea3152cc
+		summarizeBy: none
+		sourceColumn: RaceOrigin
+
+	partition Patient = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.PatientKey, d.PatientID, d.SexKey, d.RaceKey, d.EthnicityKey, Sex.Sex, Race.RaceDetailed, Race.RaceGroup4, Race.RaceGroup3, Ethnicity.RaceOrigin#(lf)FROM dim.Patient AS d#(lf)JOIN dim.Sex AS Sex ON Sex.SexKey=d.SexKey#(lf)JOIN dim.Race AS Race ON Race.RaceKey=d.RaceKey#(lf)JOIN dim.Ethnicity AS Ethnicity ON Ethnicity.EthnicityKey=d.EthnicityKey"])
+

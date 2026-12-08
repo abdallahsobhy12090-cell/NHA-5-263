@@ -1,0 +1,100 @@
+table 'Model metrics'
+	lineageTag: 687264c8-16a1-4a06-bca0-a284aeac7225
+
+	column Horizon
+		dataType: int64
+		lineageTag: 580e37cb-3eaa-4fef-b43f-f79fe43bb9e3
+		summarizeBy: none
+		sourceColumn: Horizon
+
+	column train_accuracy
+		dataType: double
+		lineageTag: df5248d5-a60f-401a-9919-0e74e67e9a05
+		summarizeBy: none
+		sourceColumn: train_accuracy
+
+	column test_accuracy
+		dataType: double
+		lineageTag: 055b7ae5-d325-4bfa-8178-01d62d18e6f2
+		summarizeBy: none
+		sourceColumn: test_accuracy
+
+	column cv_accuracy
+		dataType: double
+		lineageTag: e834db05-4b63-4787-acff-58ffb47e657a
+		summarizeBy: none
+		sourceColumn: cv_accuracy
+
+	column cv_std
+		dataType: double
+		lineageTag: a2433800-c3b8-42a8-802f-dd4856a5f4be
+		summarizeBy: none
+		sourceColumn: cv_std
+
+	column majority_baseline
+		dataType: double
+		lineageTag: 91ac37ec-5062-4552-821d-a771a5ac7762
+		summarizeBy: none
+		sourceColumn: majority_baseline
+
+	column balanced_accuracy
+		dataType: double
+		lineageTag: f325fb62-6555-4224-b1ee-bbbcdc39b08a
+		summarizeBy: none
+		sourceColumn: balanced_accuracy
+
+	column auc
+		dataType: double
+		lineageTag: 554669a2-56c0-4dbf-904a-c71b22fc1e0f
+		summarizeBy: none
+		sourceColumn: auc
+
+	column f1
+		dataType: double
+		lineageTag: 3a583d2d-e3d8-4ff3-9ebf-2d860d444cea
+		summarizeBy: none
+		sourceColumn: f1
+
+	column recall
+		dataType: double
+		lineageTag: 7b09e091-1357-43ea-bafe-a07cdf6ff40b
+		summarizeBy: none
+		sourceColumn: recall
+
+	column death_rate
+		dataType: double
+		lineageTag: 4fd3edf0-798a-481c-8849-7c28343a1191
+		summarizeBy: none
+		sourceColumn: death_rate
+
+	column TrainRows
+		dataType: int64
+		lineageTag: e4445ce9-0a41-4cbf-8c2c-ac33c8d84981
+		summarizeBy: none
+		sourceColumn: TrainRows
+
+	column TestRows
+		dataType: int64
+		lineageTag: 5a65d66a-57e3-4f16-aeb7-6233e30b74be
+		summarizeBy: none
+		sourceColumn: TestRows
+
+	column TrainingCohort
+		dataType: string
+		lineageTag: 7fe72a27-761f-40b8-89ff-b495ba2aad1e
+		summarizeBy: none
+		sourceColumn: TrainingCohort
+
+	partition 'Model metrics' = m
+		mode: import
+		source =
+				let
+				    Rows = (
+				let
+				  j=Json.Document(File.Contents("D:\Graduation_project\leukemia_project\ml\metrics.json")),
+				  rows=List.Transform(Record.FieldNames(j[horizons]), each Record.Combine({[Horizon=Number.FromText(_),TrainRows=j[n_train],TestRows=j[n_test],TrainingCohort=j[trained_on]],Record.Field(j[horizons],_)}))
+				in Table.FromRecords(rows)
+				    ),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Horizon", Int64.Type}, {"train_accuracy", type number}, {"test_accuracy", type number}, {"cv_accuracy", type number}, {"cv_std", type number}, {"majority_baseline", type number}, {"balanced_accuracy", type number}, {"auc", type number}, {"f1", type number}, {"recall", type number}, {"death_rate", type number}, {"TrainRows", Int64.Type}, {"TestRows", Int64.Type}, {"TrainingCohort", type text}}, "en-US")
+				in Typed
+

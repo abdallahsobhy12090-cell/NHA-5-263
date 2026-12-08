@@ -1,0 +1,55 @@
+table LeukemiaType
+	lineageTag: 1809a7a4-cfcf-4a22-8aad-2f45dbca1b72
+
+	column LeukemiaTypeKey
+		dataType: int64
+		lineageTag: 75c2fff3-b045-416f-858a-33971a0ac983
+		summarizeBy: none
+		sourceColumn: LeukemiaTypeKey
+
+	column HistCode
+		dataType: string
+		lineageTag: db9565de-37ef-44f3-8296-0d43e6116541
+		summarizeBy: none
+		sourceColumn: HistCode
+
+	column HistBehavior
+		dataType: string
+		lineageTag: b2be7848-56d3-45e7-b826-72b24d1f31f1
+		summarizeBy: none
+		sourceColumn: HistBehavior
+
+	column SiteRecode2008
+		dataType: string
+		lineageTag: 84663725-6775-4ba5-98b1-14403d85596b
+		summarizeBy: none
+		sourceColumn: SiteRecode2008
+
+	column LymphoidRecode2021
+		dataType: string
+		lineageTag: 769a4d06-4990-4050-ae19-981162ff3a19
+		summarizeBy: none
+		sourceColumn: LymphoidRecode2021
+
+	column SiteGroupKey
+		dataType: int64
+		lineageTag: 43253834-ec40-4568-ae70-a4a3fbb5fe35
+		summarizeBy: none
+		sourceColumn: SiteGroupKey
+
+	column LineageGroup
+		dataType: string
+		lineageTag: 3c6ebdd4-f8a1-42ec-b824-94be1a46ba2d
+		summarizeBy: none
+		sourceColumn: LineageGroup
+
+	column SiteRecode2023
+		dataType: string
+		lineageTag: 42cf7dc1-a21e-4987-be38-ac608a968b33
+		summarizeBy: none
+		sourceColumn: SiteRecode2023
+
+	partition LeukemiaType = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.LeukemiaTypeKey, d.HistCode, d.HistBehavior, d.SiteRecode2008, d.LymphoidRecode2021, d.SiteGroupKey, g.LineageGroup, g.SiteRecode2023#(lf)FROM dim.LeukemiaType AS d#(lf)JOIN dim.SiteGroup AS g ON g.SiteGroupKey=d.SiteGroupKey"])
+

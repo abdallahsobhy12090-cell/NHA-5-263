@@ -1,0 +1,48 @@
+relationship 810cef9b-bd8f-5dad-8cb0-ec72e9f20dae
+	fromColumn: Diagnosis.PatientKey
+	toColumn: Patient.PatientKey
+
+relationship 69708b87-d7b9-5a35-9147-4314b16a78dd
+	fromColumn: Diagnosis.YearKey
+	toColumn: DiagnosisYear.YearKey
+
+relationship a00d88b4-a50d-5647-a27d-6566f72f16ff
+	fromColumn: Diagnosis.AgeGroupKey
+	toColumn: AgeGroup.AgeGroupKey
+
+relationship b7aa67ff-db90-54b9-8ddf-f540ea24041a
+	fromColumn: Diagnosis.LeukemiaTypeKey
+	toColumn: LeukemiaType.LeukemiaTypeKey
+
+relationship 564dc61f-d1d1-516f-91d0-3cc61587a3d3
+	fromColumn: Diagnosis.DiagConfirmKey
+	toColumn: DiagnosticConfirmation.DiagConfirmKey
+
+relationship 3356b479-094b-5d16-80d3-c1792ad9dfb5
+	fromColumn: Diagnosis.TreatmentKey
+	toColumn: Treatment.TreatmentKey
+
+relationship 13f5add3-3bcf-5ac0-95f5-0acaa47476bf
+	fromColumn: Diagnosis.OutcomeKey
+	toColumn: Outcome.OutcomeKey
+
+relationship a337183e-cba8-55d3-90fb-3ce4b9702dff
+	fromColumn: Diagnosis.MaritalKey
+	toColumn: MaritalStatus.MaritalKey
+
+relationship d561ea81-5642-53f4-ad51-f86f1303b708
+	fromColumn: Diagnosis.SourceKey
+	toColumn: ReportingSource.SourceKey
+
+relationship 66d45143-16b3-5546-a934-8be6874b7098
+	fromColumn: Diagnosis.CoCKey
+	toColumn: CoCStatus.CoCKey
+
+relationship 6156c6b2-5764-54b9-8ec6-6fabd0836b00
+	fromColumn: Diagnosis.IncomeKey
+	toColumn: Income.IncomeKey
+
+relationship 9bd88b4b-cbf6-5026-a84b-c012e7769e5e
+	fromColumn: Diagnosis.RuralUrbanKey
+	toColumn: RuralUrban.RuralUrbanKey
+

@@ -1,0 +1,346 @@
+{
+  "name": "Leukemia · Hematology",
+  "dataColors": [
+    "#5C1116",
+    "#8B1E24",
+    "#B53840",
+    "#D4636A",
+    "#E6969B",
+    "#3B0A0D",
+    "#9E2A32",
+    "#C94E56",
+    "#571E2B",
+    "#CD4D60",
+    "#94202A",
+    "#D48485",
+    "#BD3553",
+    "#741927",
+    "#CA676F",
+    "#9F2D2E",
+    "#E58A9E",
+    "#C04B5C",
+    "#81242C",
+    "#DE6B6C",
+    "#A83B53",
+    "#631C27",
+    "#D74B56",
+    "#8C3132",
+    "#DC8498",
+    "#CE2D46",
+    "#6F272D",
+    "#D46667",
+    "#AE2645",
+    "#DC9CA6",
+    "#CB4853",
+    "#8F1F21",
+    "#D28092",
+    "#B93448",
+    "#6F181F",
+    "#C86364",
+    "#9A2C44",
+    "#E48594",
+    "#BE4650",
+    "#7C2324",
+    "#DD6680",
+    "#A43A4A",
+    "#5E1B20",
+    "#D64648",
+    "#873043",
+    "#DB808E",
+    "#C92C39",
+    "#6B2626",
+    "#D3627B",
+    "#AA2539",
+    "#DB989D",
+    "#CA4345",
+    "#8A1E36",
+    "#D17B88",
+    "#B4333D",
+    "#6A1718",
+    "#C75F76",
+    "#962A3B",
+    "#E38189",
+    "#BC4244",
+    "#782235",
+    "#DC6174",
+    "#A03841",
+    "#E2999A",
+    "#D54162",
+    "#832E3B",
+    "#DA7B83",
+    "#C52B2D",
+    "#672433",
+    "#D15D6F",
+    "#A5242F",
+    "#D99495",
+    "#C93F5D",
+    "#851D2D",
+    "#CF777E",
+    "#AF3133",
+    "#651628",
+    "#C55A6B",
+    "#912932",
+    "#E27C7D",
+    "#B8415B",
+    "#73202D",
+    "#DB5C67",
+    "#9B3738",
+    "#E195A6",
+    "#D43C54",
+    "#7F2D33",
+    "#D97778",
+    "#C02A4B",
+    "#62222C",
+    "#D05962",
+    "#A02325",
+    "#D88F9F",
+    "#C83A50",
+    "#801C24",
+    "#CE7374",
+    "#AB304B",
+    "#611521",
+    "#C4565F",
+    "#8D2829",
+    "#E1778F",
+    "#B43F51",
+    "#6F1F26",
+    "#DA5759",
+    "#97354B",
+    "#E0909C",
+    "#D33844",
+    "#7B2B2C",
+    "#D77289",
+    "#BB293F",
+    "#5E2126",
+    "#CF5455",
+    "#9B223D",
+    "#D68B96",
+    "#C53743",
+    "#7C1B1C",
+    "#CC6E83",
+    "#A62F41",
+    "#E79299",
+    "#C25253",
+    "#88263C",
+    "#E07283",
+    "#B03E47",
+    "#6A1E1F",
+    "#D95370",
+    "#933442",
+    "#DF8C93",
+    "#D23335",
+    "#762A3B",
+    "#D66E7D",
+    "#B62834",
+    "#5A1F20",
+    "#CD4F6B",
+    "#972133",
+    "#D5878D",
+    "#C03638",
+    "#771A2F",
+    "#CB6A79",
+    "#A22E37",
+    "#E68D8E",
+    "#C14D67",
+    "#842533",
+    "#DF6E77",
+    "#AB3C3D",
+    "#651D2D",
+    "#D84E63",
+    "#8F323A",
+    "#DD8788",
+    "#D12E52",
+    "#722833",
+    "#D56972",
+    "#B22729",
+    "#DD9FAD",
+    "#CC4B5F",
+    "#922029",
+    "#D38283",
+    "#BB3553",
+    "#721927",
+    "#C9666E",
+    "#9D2C2E",
+    "#E5899D",
+    "#BF495B",
+    "#7F242B",
+    "#DE696A",
+    "#A73B53",
+    "#611B26",
+    "#D74955",
+    "#8A3132",
+    "#DC8397",
+    "#CC2D45",
+    "#6E262C",
+    "#D36566",
+    "#AD2644",
+    "#DC9BA5",
+    "#CB4651",
+    "#8D1F20",
+    "#D27E91",
+    "#B73448"
+  ],
+  "background": "#FAF4F4",
+  "foreground": "#5C1116",
+  "tableAccent": "#8B1E24",
+  "good": "#7D1B22",
+  "neutral": "#4E272A",
+  "bad": "#B53840",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#5C1116"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#5C1116"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#4E272A"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FAF4F4"
+              }
+            },
+            "transparency": 25
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DFC2C2"
+              }
+            },
+            "radius": 16
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#5C1116"
+              }
+            },
+            "fontSize": 14,
+            "fontFamily": "Segoe UI Semibold"
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#77343A"
+              }
+            },
+            "transparency": 88
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F8EFEF"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "strokeWidth": 3,
+            "lineChartType": "smooth",
+            "interpolationSmooth": "monotoneX"
+          }
+        ]
+      }
+    },
+    "donutChart": {
+      "*": {
+        "slices": [
+          {
+            "innerRadiusRatio": 55
+          }
+        ],
+        "legend": [
+          {
+            "show": true,
+            "position": "Right"
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FAF4F4"
+              }
+            },
+            "transparency": 25
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DFC2C2"
+              }
+            },
+            "radius": 16
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FAF4F4"
+              }
+            },
+            "transparency": 25
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#DFC2C2"
+              }
+            },
+            "radius": 16
+          }
+        ]
+      }
+    }
+  }
+}

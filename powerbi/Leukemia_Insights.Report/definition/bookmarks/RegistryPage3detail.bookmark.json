@@ -1,0 +1,81 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Patients & Health Equity · detail",
+  "name": "RegistryPage3detail",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "028be547759a31c76e23",
+      "6948a756991c9963e2eb",
+      "8e3eddaa93db68f3fa81",
+      "31b03c39cecc27583a6f",
+      "6fca86b5aa739a908597",
+      "5ccb764cd93eea3d885f",
+      "d23a712b270db7ad4104",
+      "58998e75cd0d52d120be",
+      "43e86a2547076a41764a",
+      "5ef6d3f73ae1e1ba3efa"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "RegistryPage3",
+    "sections": {
+      "RegistryPage3": {
+        "visualContainers": {
+          "028be547759a31c76e23": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6948a756991c9963e2eb": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "8e3eddaa93db68f3fa81": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "31b03c39cecc27583a6f": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6fca86b5aa739a908597": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "5ccb764cd93eea3d885f": {
+            "singleVisual": {}
+          },
+          "d23a712b270db7ad4104": {
+            "singleVisual": {}
+          },
+          "58998e75cd0d52d120be": {
+            "singleVisual": {}
+          },
+          "43e86a2547076a41764a": {
+            "singleVisual": {}
+          },
+          "5ef6d3f73ae1e1ba3efa": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

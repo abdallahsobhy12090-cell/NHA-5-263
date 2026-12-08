@@ -1,0 +1,78 @@
+table Predictions
+	lineageTag: f4d7aae8-c4ce-4db9-acc2-58c389b9bdb3
+
+	column PredictionKey
+		dataType: int64
+		isHidden
+		lineageTag: 473568a2-bfac-483c-b158-6c824074414d
+		summarizeBy: none
+		sourceColumn: PredictionKey
+
+	column PredictedAt
+		dataType: dateTime
+		lineageTag: 9fed7aa0-23e3-4ff1-b22c-3f419264c8a0
+		summarizeBy: none
+		sourceColumn: PredictedAt
+
+	column Sex
+		dataType: string
+		lineageTag: 0a86639a-d1bb-4cc3-9bbf-2d9aee7fdf29
+		summarizeBy: none
+		sourceColumn: Sex
+
+	column AgeYears
+		dataType: int64
+		lineageTag: c05d5ef9-922b-4cd6-8f0b-6d6afc9ca809
+		summarizeBy: none
+		sourceColumn: AgeYears
+
+	column LeukemiaType
+		dataType: string
+		lineageTag: 900400b8-3d1a-4380-8e34-ee9b05b7da55
+		summarizeBy: none
+		sourceColumn: LeukemiaType
+
+	column Chemo
+		dataType: string
+		lineageTag: f7e1a023-2227-433c-a2ac-6937b0aade37
+		summarizeBy: none
+		sourceColumn: Chemo
+
+	column PredictedClass
+		dataType: string
+		lineageTag: d81af45b-17ce-484f-adff-b0fe72e74311
+		summarizeBy: none
+		sourceColumn: PredictedClass
+
+	column EstimatedSurvival
+		dataType: string
+		lineageTag: ea909bea-bf47-4f13-85a7-d10596e9fcfb
+		summarizeBy: none
+		sourceColumn: EstimatedSurvival
+
+	column Prob5Y
+		dataType: double
+		lineageTag: b9b407ce-05f1-41d8-8c14-b92defbb513e
+		summarizeBy: none
+		sourceColumn: Prob5Y
+
+	column ModelName
+		dataType: string
+		lineageTag: 2b937d63-0f51-485f-a904-e099c42f3cd7
+		summarizeBy: none
+		sourceColumn: ModelName
+
+	column ModelVersion
+		dataType: string
+		lineageTag: 1a8908e4-a305-42c8-8365-62a3c90fce0b
+		summarizeBy: none
+		sourceColumn: ModelVersion
+
+	partition Predictions = m
+		mode: directQuery
+		source =
+				let
+				  Source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS","LeukemiaDW"),
+				  Saved = Source{[Schema="rpt",Item="vw_WebAppPredictions"]}[Data]
+				in Table.SelectColumns(Saved,{"PredictionKey", "PredictedAt", "Sex", "AgeYears", "LeukemiaType", "Chemo", "PredictedClass", "EstimatedSurvival", "Prob5Y", "ModelName", "ModelVersion"})
+

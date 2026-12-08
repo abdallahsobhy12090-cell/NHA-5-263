@@ -1,0 +1,25 @@
+table DiagnosisYear
+	lineageTag: d31492ba-7d3c-493a-b2bf-318687a496a2
+
+	column YearKey
+		dataType: int64
+		lineageTag: 849646e7-0861-410c-bc15-61205c91edd0
+		summarizeBy: none
+		sourceColumn: YearKey
+
+	column Decade
+		dataType: string
+		lineageTag: a3c41cc0-988a-469d-ae47-42efcc376467
+		summarizeBy: none
+		sourceColumn: Decade
+
+	column Era
+		dataType: string
+		lineageTag: de2e36f7-e9ef-4bfd-adb0-e96356787e73
+		summarizeBy: none
+		sourceColumn: Era
+
+	partition DiagnosisYear = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.YearKey, d.Decade, d.Era#(lf)FROM dim.DiagnosisYear AS d#(lf)WHERE EXISTS (SELECT 1 FROM fact.Diagnosis f WHERE f.YearKey=d.YearKey AND f.RecordSource='SEER')"])
+

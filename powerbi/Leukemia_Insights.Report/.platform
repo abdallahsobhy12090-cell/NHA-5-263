@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Leukemia_Insights"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ef4fc9ea-4295-4730-a743-193932dd004d"
+  }
+}

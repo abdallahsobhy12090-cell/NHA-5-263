@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Executive Overview · main",
+  "name": "RegistryPage1main",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "ea6fc044985921779dae",
+      "67de720850e18027157b",
+      "def5a0c8c864df60a065",
+      "cf01f838330a2c828d20",
+      "7ecc103ab22b8188556e",
+      "bc8be07b940fceea4500",
+      "f77b50eda8cae02be9e1",
+      "399b1ed7c8cf34bf15bf",
+      "ab49a34fd8d2690b8f12"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "RegistryPage1",
+    "sections": {
+      "RegistryPage1": {
+        "visualContainers": {
+          "ea6fc044985921779dae": {
+            "singleVisual": {}
+          },
+          "67de720850e18027157b": {
+            "singleVisual": {}
+          },
+          "def5a0c8c864df60a065": {
+            "singleVisual": {}
+          },
+          "cf01f838330a2c828d20": {
+            "singleVisual": {}
+          },
+          "7ecc103ab22b8188556e": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "bc8be07b940fceea4500": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "f77b50eda8cae02be9e1": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "399b1ed7c8cf34bf15bf": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "ab49a34fd8d2690b8f12": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

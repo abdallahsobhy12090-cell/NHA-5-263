@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Leukemia Subtypes · detail",
+  "name": "RegistryPage2detail",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "eefcf1ee5d9e5bc5cfa4",
+      "668e4d1f57becae0f86e",
+      "9b49496ac461b65edffc",
+      "6dc7ffa5bf7986be94f0",
+      "298713a936464df0b18e",
+      "479caf00ef55a7bc9b28",
+      "2d9127cba293b9f61b01",
+      "e29d9dff13d22c7bcf2d",
+      "bed46a59d18bbdb0bd98"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "RegistryPage2",
+    "sections": {
+      "RegistryPage2": {
+        "visualContainers": {
+          "eefcf1ee5d9e5bc5cfa4": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "668e4d1f57becae0f86e": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "9b49496ac461b65edffc": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6dc7ffa5bf7986be94f0": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "298713a936464df0b18e": {
+            "singleVisual": {}
+          },
+          "479caf00ef55a7bc9b28": {
+            "singleVisual": {}
+          },
+          "2d9127cba293b9f61b01": {
+            "singleVisual": {}
+          },
+          "e29d9dff13d22c7bcf2d": {
+            "singleVisual": {}
+          },
+          "bed46a59d18bbdb0bd98": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

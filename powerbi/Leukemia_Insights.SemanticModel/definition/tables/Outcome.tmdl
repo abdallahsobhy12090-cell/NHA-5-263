@@ -1,0 +1,37 @@
+table Outcome
+	lineageTag: cf732777-13d3-40f3-bf74-1cb7b7b646ca
+
+	column OutcomeKey
+		dataType: int64
+		lineageTag: 87483a3b-d6fe-4573-955f-8cbf7c41745e
+		summarizeBy: none
+		sourceColumn: OutcomeKey
+
+	column VitalStatus
+		dataType: string
+		lineageTag: 92a7d2b5-110a-425d-820a-2d6fa381a8d0
+		summarizeBy: none
+		sourceColumn: VitalStatus
+
+	column CauseSpecificDeath
+		dataType: string
+		lineageTag: 2e5fbd86-377b-429e-8c54-b8b367063a32
+		summarizeBy: none
+		sourceColumn: CauseSpecificDeath
+
+	column OtherCauseDeath
+		dataType: string
+		lineageTag: 9783135b-6e21-4928-9b4c-91df06a4bd70
+		summarizeBy: none
+		sourceColumn: OtherCauseDeath
+
+	column CODSite
+		dataType: string
+		lineageTag: d2836626-fd56-4b80-9a56-36a221857045
+		summarizeBy: none
+		sourceColumn: CODSite
+
+	partition Outcome = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.OutcomeKey, d.VitalStatus, d.CauseSpecificDeath, d.OtherCauseDeath, d.CODSite#(lf)FROM dim.Outcome AS d"])
+

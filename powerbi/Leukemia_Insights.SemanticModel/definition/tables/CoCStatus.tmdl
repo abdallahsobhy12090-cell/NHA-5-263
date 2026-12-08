@@ -1,0 +1,19 @@
+table CoCStatus
+	lineageTag: a1a5f85b-73ea-4d18-9674-4542bd5aa7be
+
+	column CoCKey
+		dataType: int64
+		lineageTag: 7ab8ac5c-f5f2-4e00-b6d7-6746ff7768a7
+		summarizeBy: none
+		sourceColumn: CoCKey
+
+	column CoCFlag
+		dataType: string
+		lineageTag: 96868359-e1f1-4a4d-94e3-ce7a49f85053
+		summarizeBy: none
+		sourceColumn: CoCFlag
+
+	partition CoCStatus = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.CoCKey, d.CoCFlag#(lf)FROM dim.CoCStatus AS d"])
+

@@ -1,0 +1,69 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "AI Model & Live Predictions · main",
+  "name": "RegistryPage5main",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "80619b12b9c41cd1d50e",
+      "63a7fb1f6d1ac13a8181",
+      "2e7d28ceb1d4e839c63c",
+      "feb9077377e96b88d59e",
+      "2e603fb7aa52fc0e17f3",
+      "c2eb1e325a4f852d5199",
+      "359f67aa314e1ee61867",
+      "e7c38a7442894ea6fc76"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "RegistryPage5",
+    "sections": {
+      "RegistryPage5": {
+        "visualContainers": {
+          "80619b12b9c41cd1d50e": {
+            "singleVisual": {}
+          },
+          "63a7fb1f6d1ac13a8181": {
+            "singleVisual": {}
+          },
+          "2e7d28ceb1d4e839c63c": {
+            "singleVisual": {}
+          },
+          "feb9077377e96b88d59e": {
+            "singleVisual": {}
+          },
+          "2e603fb7aa52fc0e17f3": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "c2eb1e325a4f852d5199": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "359f67aa314e1ee61867": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "e7c38a7442894ea6fc76": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+table MaritalStatus
+	lineageTag: 5cd5d8a8-e725-4db8-8a84-a04703bf31a8
+
+	column MaritalKey
+		dataType: int64
+		lineageTag: 03487d99-0675-40ed-a32c-881697041333
+		summarizeBy: none
+		sourceColumn: MaritalKey
+
+	column MaritalStatus
+		dataType: string
+		lineageTag: 2bde83ea-a18b-43e0-b1f7-72f600cf77ca
+		summarizeBy: none
+		sourceColumn: MaritalStatus
+
+	partition MaritalStatus = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.MaritalKey, d.MaritalStatus#(lf)FROM dim.MaritalStatus AS d"])
+

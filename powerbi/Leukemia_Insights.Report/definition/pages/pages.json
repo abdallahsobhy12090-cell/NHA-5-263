@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "RegistryPage1",
+    "RegistryPage2",
+    "RegistryPage3",
+    "RegistryPage4",
+    "RegistryPage5"
+  ],
+  "activePageName": "RegistryPage1"
+}

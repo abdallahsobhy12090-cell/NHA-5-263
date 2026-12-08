@@ -1,0 +1,166 @@
+table 'Registry overview'
+	lineageTag: d14dc959-4d06-4b3c-84ab-810cbb17bdd1
+
+	column TotalCases
+		dataType: int64
+		lineageTag: 508ca242-edc1-40a6-a49a-f3fa5e515ee1
+		summarizeBy: none
+		sourceColumn: TotalCases
+
+	column UniquePatients
+		dataType: int64
+		lineageTag: 58080a4d-a9e2-4f5d-a4b7-fb23883aaeff
+		summarizeBy: none
+		sourceColumn: UniquePatients
+
+	column MortalityPct
+		dataType: double
+		lineageTag: bb6d8a66-0ab0-490d-a15e-cb1a0d10f12d
+		summarizeBy: none
+		sourceColumn: MortalityPct
+
+	column CancerSpecificMortalityPct
+		dataType: double
+		lineageTag: ff51628c-6ac7-4980-a295-7be42ae1a9d0
+		summarizeBy: none
+		sourceColumn: CancerSpecificMortalityPct
+
+	column OtherCauseMortalityPct
+		dataType: double
+		lineageTag: 5dce9bc2-581e-484f-96a1-63f986461938
+		summarizeBy: none
+		sourceColumn: OtherCauseMortalityPct
+
+	column MedianSurvivalMonths
+		dataType: double
+		lineageTag: 676c1c43-2534-4f2c-a688-44b16a43caff
+		summarizeBy: none
+		sourceColumn: MedianSurvivalMonths
+
+	column AvgSurvivalMonths
+		dataType: double
+		lineageTag: 94240dd0-01de-4392-9411-8b1fd1d8b186
+		summarizeBy: none
+		sourceColumn: AvgSurvivalMonths
+
+	column AvgAgeAtDiagnosis
+		dataType: double
+		lineageTag: b8466095-cc88-42e5-82ee-e6f5a771d5f2
+		summarizeBy: none
+		sourceColumn: AvgAgeAtDiagnosis
+
+	column SeniorSharePct
+		dataType: double
+		lineageTag: 4e30e136-6c5c-4b8c-bb22-823d7cd679fc
+		summarizeBy: none
+		sourceColumn: SeniorSharePct
+
+	column ChildSharePct
+		dataType: double
+		lineageTag: ebde8265-f517-4a34-89d9-902eb9029cea
+		summarizeBy: none
+		sourceColumn: ChildSharePct
+
+	column MalePct
+		dataType: double
+		lineageTag: 0743f943-6580-48fd-a905-2154f4726a8b
+		summarizeBy: none
+		sourceColumn: MalePct
+
+	column ChemoPct
+		dataType: double
+		lineageTag: c1c3e03b-11aa-4129-bc12-985ffc7c6f17
+		summarizeBy: none
+		sourceColumn: ChemoPct
+
+	column RadiationPct
+		dataType: double
+		lineageTag: a649eac9-1adb-44f0-80fc-d535f7a3f48d
+		summarizeBy: none
+		sourceColumn: RadiationPct
+
+	column MultipleTumorPct
+		dataType: double
+		lineageTag: 851eac91-ca22-4f67-ba6a-a7c48b990de9
+		summarizeBy: none
+		sourceColumn: MultipleTumorPct
+
+	column MetroResidentPct
+		dataType: double
+		lineageTag: 584ea660-0df4-41cb-b59d-5f76438cd9b1
+		summarizeBy: none
+		sourceColumn: MetroResidentPct
+
+	column MarriedPct
+		dataType: double
+		lineageTag: c93fc38f-a66d-40ee-990a-c96e6744c5c5
+		summarizeBy: none
+		sourceColumn: MarriedPct
+
+	column LabConfirmedPct
+		dataType: double
+		lineageTag: 73222ded-1930-48a8-9c45-6b6287a5680c
+		summarizeBy: none
+		sourceColumn: LabConfirmedPct
+
+	column MedianDaysToTreatment
+		dataType: double
+		lineageTag: 79fb66f6-66f7-4331-b437-6cf2e2c9b4fc
+		summarizeBy: none
+		sourceColumn: MedianDaysToTreatment
+
+	column FiveYearSurvivalPct
+		dataType: double
+		lineageTag: 0b275154-1e61-423e-b7ed-c366f096a124
+		summarizeBy: none
+		sourceColumn: FiveYearSurvivalPct
+
+	column DeathWithin1MonthPct
+		dataType: double
+		lineageTag: be326914-c4aa-4224-9599-76eb8b4b90d9
+		summarizeBy: none
+		sourceColumn: DeathWithin1MonthPct
+
+	column LeukemiaTypes
+		dataType: int64
+		lineageTag: b0496b73-213a-411b-b502-0b47db099ecb
+		summarizeBy: none
+		sourceColumn: LeukemiaTypes
+
+	column FirstYear
+		dataType: int64
+		lineageTag: 0161e7ae-6660-47e0-81a4-261efc4227e7
+		summarizeBy: none
+		sourceColumn: FirstYear
+
+	column LastYear
+		dataType: int64
+		lineageTag: a6ac35cf-bf3e-42a3-a60b-278ebf6658ab
+		summarizeBy: none
+		sourceColumn: LastYear
+
+	column KM_Survival1YPct
+		dataType: double
+		lineageTag: 08a6446d-3b01-405f-b119-a93c0d52097f
+		summarizeBy: none
+		sourceColumn: KM_Survival1YPct
+
+	column KM_Survival5YPct
+		dataType: double
+		lineageTag: 13f9a7da-3587-45a5-82e3-14af038ccc85
+		summarizeBy: none
+		sourceColumn: KM_Survival5YPct
+
+	column KM_MedianSurvivalMonths
+		dataType: int64
+		formatString: 0
+		lineageTag: 1125064a-b0b9-43b2-8e22-bcf45bfcec13
+		summarizeBy: sum
+		sourceColumn: KM_MedianSurvivalMonths
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Registry overview' = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT TotalCases, UniquePatients, MortalityPct, CancerSpecificMortalityPct, OtherCauseMortalityPct, MedianSurvivalMonths, AvgSurvivalMonths, AvgAgeAtDiagnosis, SeniorSharePct, ChildSharePct, MalePct, ChemoPct, RadiationPct, MultipleTumorPct, MetroResidentPct, MarriedPct, LabConfirmedPct, MedianDaysToTreatment, FiveYearSurvivalPct, DeathWithin1MonthPct, LeukemiaTypes, FirstYear, LastYear, KM_Survival1YPct, KM_Survival5YPct, KM_MedianSurvivalMonths FROM rpt.vw_KPI_Overview"])
+

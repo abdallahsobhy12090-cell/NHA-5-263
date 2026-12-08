@@ -1,0 +1,19 @@
+table ReportingSource
+	lineageTag: 0c4cdd32-3990-4e81-9f38-f889f61bd666
+
+	column SourceKey
+		dataType: int64
+		lineageTag: 21572336-0b92-43f7-9c17-637fab9744ec
+		summarizeBy: none
+		sourceColumn: SourceKey
+
+	column ReportingSource
+		dataType: string
+		lineageTag: c8627a5a-5b94-4666-9cfa-405a9bba3289
+		summarizeBy: none
+		sourceColumn: ReportingSource
+
+	partition ReportingSource = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.SourceKey, d.ReportingSource#(lf)FROM dim.ReportingSource AS d"])
+

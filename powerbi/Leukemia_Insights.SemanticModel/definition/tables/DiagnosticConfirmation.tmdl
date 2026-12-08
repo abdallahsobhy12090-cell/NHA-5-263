@@ -1,0 +1,19 @@
+table DiagnosticConfirmation
+	lineageTag: c5c1fd9d-b318-4273-b6ac-aef20c392a07
+
+	column DiagConfirmKey
+		dataType: int64
+		lineageTag: b981c69a-28a9-453f-a4da-f22c8ad0df1a
+		summarizeBy: none
+		sourceColumn: DiagConfirmKey
+
+	column DiagConfirm
+		dataType: string
+		lineageTag: 33154b92-c596-43dc-a72e-7299bb2e6846
+		summarizeBy: none
+		sourceColumn: DiagConfirm
+
+	partition DiagnosticConfirmation = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.DiagConfirmKey, d.DiagConfirm#(lf)FROM dim.DiagnosticConfirmation AS d"])
+

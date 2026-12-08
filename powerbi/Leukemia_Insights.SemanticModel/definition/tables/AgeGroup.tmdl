@@ -1,0 +1,32 @@
+table AgeGroup
+	lineageTag: c8b3ce83-dc7a-433c-803d-81859f6d4180
+
+	column AgeGroupKey
+		dataType: int64
+		lineageTag: 902b6754-8f5b-4379-b928-87e32523a4f9
+		summarizeBy: none
+		sourceColumn: AgeGroupKey
+
+	column AgeGroup
+		dataType: string
+		lineageTag: b92eb4c5-b920-486c-b13e-7f682f634b5b
+		summarizeBy: none
+		sourceColumn: AgeGroup
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		lineageTag: e9d8c4a4-afc6-4c32-8ff3-5ce3ae2d5a0c
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	column BroadGroup
+		dataType: string
+		lineageTag: df1ee765-a0ba-4e3d-bbf1-abd183d49a4b
+		summarizeBy: none
+		sourceColumn: BroadGroup
+
+	partition AgeGroup = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.AgeGroupKey, d.AgeGroup, d.SortOrder, d.BroadGroup#(lf)FROM dim.AgeGroup AS d"])
+

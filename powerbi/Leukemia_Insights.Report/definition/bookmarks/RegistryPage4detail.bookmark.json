@@ -1,0 +1,93 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.1.0/schema.json",
+  "displayName": "Treatment & Clinical Outcomes · detail",
+  "name": "RegistryPage4detail",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "83f4d3546b55f5586a26",
+      "e81657eb54f7c46e8c6c",
+      "4277e0c2aef14c67d234",
+      "6bb2edcf52f91da0d01d",
+      "82f0351fecda57d85261",
+      "38d87c940e6f67cfc040",
+      "034e217a17caf07661d2",
+      "23986d2281b4b3b05644",
+      "180ddaaaa08457934e45",
+      "8c6e3aa8469d1b20dd15",
+      "a9b5fcae931b864e3a8a",
+      "c14b39d6e9226b2631a0",
+      "44482fbb6ed6fe0c34b3"
+    ],
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "RegistryPage4",
+    "sections": {
+      "RegistryPage4": {
+        "visualContainers": {
+          "83f4d3546b55f5586a26": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "e81657eb54f7c46e8c6c": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "4277e0c2aef14c67d234": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "6bb2edcf52f91da0d01d": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "82f0351fecda57d85261": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "38d87c940e6f67cfc040": {
+            "singleVisual": {}
+          },
+          "034e217a17caf07661d2": {
+            "singleVisual": {}
+          },
+          "23986d2281b4b3b05644": {
+            "singleVisual": {}
+          },
+          "180ddaaaa08457934e45": {
+            "singleVisual": {}
+          },
+          "8c6e3aa8469d1b20dd15": {
+            "singleVisual": {}
+          },
+          "a9b5fcae931b864e3a8a": {
+            "singleVisual": {}
+          },
+          "c14b39d6e9226b2631a0": {
+            "singleVisual": {}
+          },
+          "44482fbb6ed6fe0c34b3": {
+            "singleVisual": {}
+          }
+        }
+      }
+    }
+  }
+}

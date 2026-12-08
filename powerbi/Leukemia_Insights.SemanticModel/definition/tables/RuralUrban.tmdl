@@ -1,0 +1,38 @@
+table RuralUrban
+	lineageTag: 83a65f96-a7f4-475d-8ae6-9fd63013e3b4
+
+	column RuralUrbanKey
+		dataType: int64
+		lineageTag: ed97f657-6290-4aed-bbe3-a1da243b7d9d
+		summarizeBy: none
+		sourceColumn: RuralUrbanKey
+
+	column RuralUrban
+		dataType: string
+		lineageTag: 6f3b12df-55ec-48c1-b8ee-481fa45462e2
+		summarizeBy: none
+		sourceColumn: RuralUrban
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		lineageTag: ce3ace81-cec5-41be-aed0-00b5362f17fa
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	column IsMetro
+		dataType: boolean
+		lineageTag: bb134ca8-ce83-4672-acb4-2e042ab7341f
+		summarizeBy: none
+		sourceColumn: IsMetro
+
+	column Residence
+		dataType: string
+		lineageTag: 98d515e9-b52f-4675-935a-cdc69e468dce
+		summarizeBy: none
+		sourceColumn: Residence
+
+	partition RuralUrban = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.RuralUrbanKey, d.RuralUrban, d.SortOrder, d.IsMetro, CASE d.IsMetro WHEN 1 THEN 'Metro' WHEN 0 THEN 'Non-metro' ELSE 'Unknown' END AS Residence#(lf)FROM dim.RuralUrban AS d"])
+

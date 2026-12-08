@@ -1,0 +1,37 @@
+table Treatment
+	lineageTag: f68f6c28-b2cb-4298-a6ea-f0f8310ec9af
+
+	column TreatmentKey
+		dataType: int64
+		lineageTag: baef5467-043f-4cf2-bd0b-10f579b20a20
+		summarizeBy: none
+		sourceColumn: TreatmentKey
+
+	column Chemo
+		dataType: string
+		lineageTag: ef3a8342-dc73-4647-826e-8604b96ae1a4
+		summarizeBy: none
+		sourceColumn: Chemo
+
+	column Radiation
+		dataType: string
+		lineageTag: 062ba6c3-7236-4df7-85ec-efaffda4d9ef
+		summarizeBy: none
+		sourceColumn: Radiation
+
+	column NoSurgeryReason
+		dataType: string
+		lineageTag: 2b6a9065-2092-464c-bc74-ef24913327d5
+		summarizeBy: none
+		sourceColumn: NoSurgeryReason
+
+	column SurgeryCode
+		dataType: string
+		lineageTag: a26cce7b-4b1d-4754-a99b-0a56209dc1a0
+		summarizeBy: none
+		sourceColumn: SurgeryCode
+
+	partition Treatment = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.TreatmentKey, d.Chemo, d.Radiation, d.NoSurgeryReason, d.SurgeryCode#(lf)FROM dim.Treatment AS d"])
+

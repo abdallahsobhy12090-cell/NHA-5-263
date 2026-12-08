@@ -1,0 +1,167 @@
+table Diagnosis
+	lineageTag: 1a14e09d-bd38-4d44-9ac3-8845f2ff4b7d
+
+	column DiagnosisKey
+		dataType: int64
+		isHidden
+		lineageTag: 0e13b401-46e0-406f-aedb-ec9a0b0345a2
+		summarizeBy: none
+		sourceColumn: DiagnosisKey
+
+	column PatientKey
+		dataType: int64
+		isHidden
+		lineageTag: 365dac02-568e-479c-8646-fd5ef4bcc5c1
+		summarizeBy: none
+		sourceColumn: PatientKey
+
+	column YearKey
+		dataType: int64
+		isHidden
+		lineageTag: 00c7d138-5607-4b99-9351-0413e340c2cb
+		summarizeBy: none
+		sourceColumn: YearKey
+
+	column AgeGroupKey
+		dataType: int64
+		isHidden
+		lineageTag: e53cf076-b221-470e-a690-3bff6fb29fbe
+		summarizeBy: none
+		sourceColumn: AgeGroupKey
+
+	column LeukemiaTypeKey
+		dataType: int64
+		isHidden
+		lineageTag: 6ffd562f-aa3b-47f4-9320-a2dc4bc40cb8
+		summarizeBy: none
+		sourceColumn: LeukemiaTypeKey
+
+	column DiagConfirmKey
+		dataType: int64
+		isHidden
+		lineageTag: aaf53f80-e377-4554-9fcc-2bb0e3a5399e
+		summarizeBy: none
+		sourceColumn: DiagConfirmKey
+
+	column TreatmentKey
+		dataType: int64
+		isHidden
+		lineageTag: 8d9ace34-a584-4a1e-b88b-2aee4d3f71d6
+		summarizeBy: none
+		sourceColumn: TreatmentKey
+
+	column OutcomeKey
+		dataType: int64
+		isHidden
+		lineageTag: 5c209300-2e72-49fb-a765-f9287442e4d8
+		summarizeBy: none
+		sourceColumn: OutcomeKey
+
+	column MaritalKey
+		dataType: int64
+		isHidden
+		lineageTag: e1d4c444-fd7e-4838-958a-f8dc0097dd57
+		summarizeBy: none
+		sourceColumn: MaritalKey
+
+	column SourceKey
+		dataType: int64
+		isHidden
+		lineageTag: 5968ff15-17a9-4cd1-a872-db9b6bb612fd
+		summarizeBy: none
+		sourceColumn: SourceKey
+
+	column CoCKey
+		dataType: int64
+		isHidden
+		lineageTag: 08d22f63-45fe-44e8-b586-e339ee688acb
+		summarizeBy: none
+		sourceColumn: CoCKey
+
+	column IncomeKey
+		dataType: int64
+		isHidden
+		lineageTag: ca7799e9-770e-466d-b86f-9dcd285eaa68
+		summarizeBy: none
+		sourceColumn: IncomeKey
+
+	column RuralUrbanKey
+		dataType: int64
+		isHidden
+		lineageTag: d7f6dc27-2d15-465f-a2ec-9257c9836512
+		summarizeBy: none
+		sourceColumn: RuralUrbanKey
+
+	column AgeYears
+		dataType: int64
+		lineageTag: 3952a194-c7dd-482a-a8d6-176ed6efa6ac
+		summarizeBy: none
+		sourceColumn: AgeYears
+
+	column SurvivalMonths
+		dataType: int64
+		lineageTag: 9eadf239-0a38-44a0-8da6-7f3f911d4578
+		summarizeBy: none
+		sourceColumn: SurvivalMonths
+
+	column DaysToTreatment
+		dataType: int64
+		lineageTag: caed14a5-ea15-4593-8720-1e8af3c34fb9
+		summarizeBy: none
+		sourceColumn: DaysToTreatment
+
+	column TumorCount
+		dataType: int64
+		lineageTag: ec4bfdf2-6fdf-4a4d-992e-8801af0578ee
+		summarizeBy: none
+		sourceColumn: TumorCount
+
+	column IsDead
+		dataType: int64
+		lineageTag: 37256430-88ac-42b0-b99b-ad65a5496f5c
+		summarizeBy: none
+		sourceColumn: IsDead
+
+	column IsCancerDeath
+		dataType: int64
+		lineageTag: 51d4c632-63e0-4377-9f10-64c4c17dd622
+		summarizeBy: none
+		sourceColumn: IsCancerDeath
+
+	column Treated
+		dataType: int64
+		lineageTag: 27d2cf1a-2e1c-4ae2-a54e-8158d8e1935e
+		summarizeBy: none
+		sourceColumn: Treated
+
+	column TimedDays
+		dataType: int64
+		lineageTag: 74ec9c49-9c4d-49b9-9a79-fa55eb0b0b0b
+		summarizeBy: none
+		sourceColumn: TimedDays
+
+	column DelayBand
+		dataType: string
+		lineageTag: 17e1e140-f0dc-4305-b827-97d9223725a8
+		summarizeBy: none
+		sourceColumn: DelayBand
+
+	column TimingBand
+		dataType: string
+		lineageTag: ab8caeb3-1f3b-479b-934f-8a0995da9f8f
+		summarizeBy: none
+		sourceColumn: TimingBand
+		sortByColumn: TimingOrder
+
+	column TimingOrder
+		dataType: int64
+		lineageTag: 97cb7283-9cee-42f5-9f04-9568149c8566
+		summarizeBy: none
+		sourceColumn: TimingOrder
+
+	partition Diagnosis = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.DiagnosisKey,#(lf)       d.PatientKey,#(lf)       d.YearKey,#(lf)       d.AgeGroupKey,#(lf)       d.LeukemiaTypeKey,#(lf)       d.DiagConfirmKey,#(lf)       d.TreatmentKey,#(lf)       d.OutcomeKey,#(lf)       d.MaritalKey,#(lf)       d.SourceKey,#(lf)       d.CoCKey,#(lf)       d.IncomeKey,#(lf)       d.RuralUrbanKey,#(lf)       d.AgeYears,#(lf)       d.SurvivalMonths,#(lf)       d.DaysToTreatment,#(lf)       d.TumorCount,#(lf)       CAST(d.IsDead AS int) AS IsDead,#(lf)       CAST(d.IsCancerDeath AS int) AS IsCancerDeath,#(lf)       v.Treated,#(lf)       CASE WHEN v.Treated=1 AND d.DaysToTreatment>=0 THEN d.DaysToTreatment END AS TimedDays,#(lf)       CASE WHEN v.Treated=0 THEN 'No documented treatment' WHEN d.DaysToTreatment IS NULL OR d.DaysToTreatment<0 THEN 'Unknown timing' WHEN d.DaysToTreatment>30 THEN '>30 days' ELSE '0–30 days' END AS DelayBand,#(lf)       CASE WHEN d.DaysToTreatment IS NULL THEN 'Unknown / untreated' WHEN d.DaysToTreatment=0 THEN 'Same day' WHEN d.DaysToTreatment<=3 THEN '1-3 days' WHEN d.DaysToTreatment<=7 THEN '4-7 days' WHEN d.DaysToTreatment<=30 THEN '8-30 days' ELSE 'Over 30 days' END AS TimingBand,#(lf)       CASE WHEN d.DaysToTreatment IS NULL THEN 6 WHEN d.DaysToTreatment=0 THEN 1 WHEN d.DaysToTreatment<=3 THEN 2 WHEN d.DaysToTreatment<=7 THEN 3 WHEN d.DaysToTreatment<=30 THEN 4 ELSE 5 END AS TimingOrder#(lf)FROM fact.Diagnosis d JOIN dim.Treatment t ON t.TreatmentKey=d.TreatmentKey#(lf)CROSS APPLY (VALUES (CASE WHEN t.Chemo = 'Yes' OR t.Radiation LIKE 'Beam%'#(lf)              OR t.Radiation LIKE 'Radioactive implant%' OR t.Radiation LIKE 'Radioisotope%'#(lf)              OR t.Radiation LIKE 'Combination of beam%' OR t.Radiation LIKE 'Radiation, NOS%'#(lf)            THEN 1 ELSE 0 END)) v(Treated)#(lf)WHERE d.RecordSource='SEER'"])
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,25 @@
+table 'Feature importance'
+	lineageTag: 571fb105-4ec2-4451-a45c-b60ebf9caab7
+
+	column feature
+		dataType: string
+		lineageTag: 604479de-a9c3-4820-9405-48d91191e7bf
+		summarizeBy: none
+		sourceColumn: feature
+
+	column auc_drop
+		dataType: double
+		lineageTag: 6c8a0feb-f03c-47e9-9986-e743f490eabc
+		summarizeBy: none
+		sourceColumn: auc_drop
+
+	partition 'Feature importance' = m
+		mode: import
+		source =
+				let
+				    Rows = (
+				Table.FromRecords(Json.Document(File.Contents("D:\Graduation_project\leukemia_project\ml\evaluation.json"))[top_features])
+				    ),
+				    Typed = Table.TransformColumnTypes(Rows, {{"feature", type text}, {"auc_drop", type number}}, "en-US")
+				in Typed
+

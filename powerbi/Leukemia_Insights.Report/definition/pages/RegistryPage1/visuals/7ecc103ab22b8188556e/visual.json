@@ -1,0 +1,572 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "7ecc103ab22b8188556e",
+  "position": {
+    "x": 245,
+    "y": 909,
+    "z": 79000,
+    "height": 147,
+    "width": 1650,
+    "tabOrder": 79000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "TotalCases"
+                }
+              },
+              "queryRef": "Registry overview.TotalCases"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "UniquePatients"
+                }
+              },
+              "queryRef": "Registry overview.UniquePatients"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "MortalityPct"
+                }
+              },
+              "queryRef": "Registry overview.MortalityPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "CancerSpecificMortalityPct"
+                }
+              },
+              "queryRef": "Registry overview.CancerSpecificMortalityPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "OtherCauseMortalityPct"
+                }
+              },
+              "queryRef": "Registry overview.OtherCauseMortalityPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "MedianSurvivalMonths"
+                }
+              },
+              "queryRef": "Registry overview.MedianSurvivalMonths"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "AvgSurvivalMonths"
+                }
+              },
+              "queryRef": "Registry overview.AvgSurvivalMonths"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "AvgAgeAtDiagnosis"
+                }
+              },
+              "queryRef": "Registry overview.AvgAgeAtDiagnosis"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "SeniorSharePct"
+                }
+              },
+              "queryRef": "Registry overview.SeniorSharePct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "ChildSharePct"
+                }
+              },
+              "queryRef": "Registry overview.ChildSharePct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "MalePct"
+                }
+              },
+              "queryRef": "Registry overview.MalePct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "ChemoPct"
+                }
+              },
+              "queryRef": "Registry overview.ChemoPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "RadiationPct"
+                }
+              },
+              "queryRef": "Registry overview.RadiationPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "MultipleTumorPct"
+                }
+              },
+              "queryRef": "Registry overview.MultipleTumorPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "MetroResidentPct"
+                }
+              },
+              "queryRef": "Registry overview.MetroResidentPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "MarriedPct"
+                }
+              },
+              "queryRef": "Registry overview.MarriedPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "LabConfirmedPct"
+                }
+              },
+              "queryRef": "Registry overview.LabConfirmedPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "MedianDaysToTreatment"
+                }
+              },
+              "queryRef": "Registry overview.MedianDaysToTreatment"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "FiveYearSurvivalPct"
+                }
+              },
+              "queryRef": "Registry overview.FiveYearSurvivalPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "DeathWithin1MonthPct"
+                }
+              },
+              "queryRef": "Registry overview.DeathWithin1MonthPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "LeukemiaTypes"
+                }
+              },
+              "queryRef": "Registry overview.LeukemiaTypes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "FirstYear"
+                }
+              },
+              "queryRef": "Registry overview.FirstYear"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "LastYear"
+                }
+              },
+              "queryRef": "Registry overview.LastYear"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "KM_Survival1YPct"
+                }
+              },
+              "queryRef": "Registry overview.KM_Survival1YPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "KM_Survival5YPct"
+                }
+              },
+              "queryRef": "Registry overview.KM_Survival5YPct"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Registry overview"
+                    }
+                  },
+                  "Property": "KM_MedianSurvivalMonths"
+                }
+              },
+              "queryRef": "Registry overview.KM_MedianSurvivalMonths"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5C1116'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#EFDADA'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "11D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#4E272A'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5C1116'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorPrimary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FAF4F4'"
+                    }
+                  }
+                }
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F4E7E7'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Website overview · full registry'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#5C1116'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FAF4F4'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "25D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#DFC2C2'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "isHidden": true
+}

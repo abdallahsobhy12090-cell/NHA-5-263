@@ -1,0 +1,523 @@
+table _Measures
+	lineageTag: 38faec58-9ba3-4e76-bd68-64714cf66418
+
+	measure 'Total diagnoses' = COALESCE(COUNTROWS(Diagnosis), 0)
+		formatString: #,0
+		displayFolder: Registry
+		lineageTag: c6d3bb83-7c8f-428c-9de4-f162bfd18819
+
+	measure 'Unique patients' = COALESCE(DISTINCTCOUNT(Diagnosis[PatientKey]), 0)
+		formatString: #,0
+		displayFolder: Registry
+		lineageTag: f13c42d0-fbf6-4a13-8e27-f919009c9f43
+
+	measure Mortality = AVERAGE(Diagnosis[IsDead])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: 8f1bd1f6-83f4-4f14-82c4-f558bfa9388d
+
+	measure 'Cancer-specific mortality' = AVERAGE(Diagnosis[IsCancerDeath])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: 66752e85-f801-48b9-80f8-e0382f3aa650
+
+	measure 'Other-cause mortality' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis), Diagnosis[IsDead]=1, Diagnosis[IsCancerDeath]=0), [Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: d94fbb7c-7909-4d38-a00f-070eb2ce1eff
+
+	measure 'Mean diagnosis age' = AVERAGE(Diagnosis[AgeYears])
+		formatString: 0.0
+		displayFolder: Registry
+		lineageTag: c1e7a86e-3638-49e0-873a-6aad888adedc
+
+	measure 'Observed median follow-up' = MEDIAN(Diagnosis[SurvivalMonths])
+		formatString: #,0
+		displayFolder: Registry
+		lineageTag: b300c50c-39ba-4caa-befb-9f9ce58074e6
+
+	measure 'Early mortality' =
+			VAR eligible = FILTER(Diagnosis, NOT ISBLANK(Diagnosis[SurvivalMonths]) && Diagnosis[SurvivalMonths]>=0 && NOT ISBLANK(Diagnosis[IsDead]))
+			VAR followed = COUNTROWS(SUMMARIZE(eligible, Diagnosis[PatientKey]))
+			VAR earlyDeaths = FILTER(eligible, Diagnosis[IsDead]=1 && Diagnosis[SurvivalMonths]<=1)
+			RETURN DIVIDE(COALESCE(COUNTROWS(SUMMARIZE(earlyDeaths,Diagnosis[PatientKey])),0), followed)
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: eb54a123-3e0c-4388-a67c-d10c25b61dd2
+
+	measure 'KM survival' =
+			VAR monthly = FILTER(
+			    ADDCOLUMNS(VALUES(Diagnosis[SurvivalMonths]),
+			        "@n", CALCULATE(COUNT(Diagnosis[IsDead])),
+			        "@d", CALCULATE(SUM(Diagnosis[IsDead]))),
+			    NOT ISBLANK(Diagnosis[SurvivalMonths]) && Diagnosis[SurvivalMonths]>=0 && [@n]>0)
+			VAR steps = ADDCOLUMNS(monthly, "@step",
+			    VAR t = Diagnosis[SurvivalMonths]
+			    VAR atRisk = SUMX(FILTER(monthly,Diagnosis[SurvivalMonths]>=t),[@n])
+			    RETURN 1-DIVIDE([@d],atRisk))
+			VAR horizon = SELECTEDVALUE(Followup[Month])
+			VAR observed = FILTER(steps,Diagnosis[SurvivalMonths]<=horizon)
+			VAR survival = IF(ISEMPTY(observed),1,PRODUCTX(observed,[@step]))
+			RETURN IF(NOT ISBLANK(horizon) && NOT ISEMPTY(monthly) && (MAXX(monthly,Diagnosis[SurvivalMonths])>=horizon || survival=0), survival)
+		formatString: 0.00%
+		displayFolder: Survival
+		lineageTag: e7abe4e0-2ea9-417a-8013-9f9006289b82
+
+	measure '1Y KM survival' = CALCULATE([KM survival], REMOVEFILTERS(Followup), Followup[Month]=12)
+		formatString: 0.00%
+		displayFolder: Survival
+		lineageTag: bb5585c6-c50b-4416-b517-d6dc15c67497
+
+	measure '1Y registry milestone' =
+			VAR cohort = CALCULATETABLE(Diagnosis,KEEPFILTERS(Diagnosis[YearKey]<=2018))
+			RETURN DIVIDE(COUNTROWS(FILTER(cohort,Diagnosis[SurvivalMonths]>=12 || Diagnosis[IsDead]=0))+0,COUNTROWS(cohort))
+		formatString: 0.00%
+		displayFolder: Registry milestones
+		lineageTag: f689d49e-a30f-4ea3-8507-7ea19b821be8
+
+	measure '3Y KM survival' = CALCULATE([KM survival], REMOVEFILTERS(Followup), Followup[Month]=36)
+		formatString: 0.00%
+		displayFolder: Survival
+		lineageTag: 1e08970f-b336-4524-81c4-ae242281d762
+
+	measure '3Y registry milestone' =
+			VAR cohort = CALCULATETABLE(Diagnosis,KEEPFILTERS(Diagnosis[YearKey]<=2018))
+			RETURN DIVIDE(COUNTROWS(FILTER(cohort,Diagnosis[SurvivalMonths]>=36 || Diagnosis[IsDead]=0))+0,COUNTROWS(cohort))
+		formatString: 0.00%
+		displayFolder: Registry milestones
+		lineageTag: b5e39f5f-1dd3-47eb-b50d-f960e03c20d9
+
+	measure '5Y KM survival' = CALCULATE([KM survival], REMOVEFILTERS(Followup), Followup[Month]=60)
+		formatString: 0.00%
+		displayFolder: Survival
+		lineageTag: 24256f9e-4f74-4d22-b109-4a09f7daeb09
+
+	measure '5Y registry milestone' =
+			VAR cohort = CALCULATETABLE(Diagnosis,KEEPFILTERS(Diagnosis[YearKey]<=2018))
+			RETURN DIVIDE(COUNTROWS(FILTER(cohort,Diagnosis[SurvivalMonths]>=60 || Diagnosis[IsDead]=0))+0,COUNTROWS(cohort))
+		formatString: 0.00%
+		displayFolder: Registry milestones
+		lineageTag: c875cba7-a600-4a1b-99a9-5b7adf36edd5
+
+	measure 'Median KM months' =
+			VAR monthly = FILTER(
+			    ADDCOLUMNS(VALUES(Diagnosis[SurvivalMonths]),
+			        "@n", CALCULATE(COUNT(Diagnosis[IsDead])),
+			        "@d", CALCULATE(SUM(Diagnosis[IsDead]))),
+			    NOT ISBLANK(Diagnosis[SurvivalMonths]) && Diagnosis[SurvivalMonths]>=0 && [@n]>0)
+			VAR steps = ADDCOLUMNS(monthly, "@step",
+			    VAR t = Diagnosis[SurvivalMonths]
+			    VAR atRisk = SUMX(FILTER(monthly,Diagnosis[SurvivalMonths]>=t),[@n])
+			    RETURN 1-DIVIDE([@d],atRisk))
+			VAR crossed = FILTER(steps,
+			    VAR t = Diagnosis[SurvivalMonths]
+			    RETURN PRODUCTX(FILTER(steps,Diagnosis[SurvivalMonths]<=t),[@step]) <= 0.50000000000001)
+			RETURN MINX(crossed, Diagnosis[SurvivalMonths])
+		formatString: 0
+		displayFolder: Survival
+		lineageTag: a6fa2b95-4d85-436f-bb98-45c696aa7e46
+
+	measure 'Treatment coverage' = AVERAGE(Diagnosis[Treated])
+		formatString: 0.00%
+		displayFolder: Treatment
+		lineageTag: 318acdd7-762f-467d-af59-3fb5566f05e8
+
+	measure 'Timed treatments' = COUNT(Diagnosis[TimedDays])
+		formatString: #,0
+		displayFolder: Treatment
+		lineageTag: 7946812a-d87a-4e4a-9176-2e228f873c44
+
+	measure 'Median treatment days' = MEDIAN(Diagnosis[TimedDays])
+		formatString: 0.0
+		displayFolder: Treatment
+		lineageTag: 8aae4d49-9c40-43a0-beb9-460b29e742a3
+
+	measure 'Delayed treatment' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis), KEEPFILTERS(Diagnosis[TimedDays]>30))+0,[Timed treatments])
+		formatString: 0.00%
+		displayFolder: Treatment
+		lineageTag: 80deb3f8-bf13-42d3-856c-79379c06a154
+
+	measure Chemotherapy = DIVIDE(CALCULATE(COUNTROWS(Diagnosis), KEEPFILTERS(Treatment[Chemo]="Yes"))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Treatment
+		lineageTag: ea94fef2-294a-4b68-a110-8c0bed1854de
+
+	measure Deaths = SUM(Diagnosis[IsDead])
+		formatString: #,0
+		displayFolder: Registry
+		lineageTag: e3cf29b8-0f3b-49dc-8fe8-a1848a61cf51
+
+	measure 'Income survival gap' =
+			VAR known = FILTER(ALL(Income),LEFT(Income[IncomeBand],7)<>"Unknown")
+			VAR lowBand = MINX(known, Income[SortOrder])
+			VAR highBand = MAXX(known, Income[SortOrder])
+			VAR a = CALCULATE([5Y KM survival],KEEPFILTERS('Income'[SortOrder]=highBand))
+			VAR b = CALCULATE([5Y KM survival],KEEPFILTERS('Income'[SortOrder]=lowBand))
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b),100*(a-b))
+		formatString: 0.00 "pp"
+		displayFolder: Equity
+		lineageTag: f0392c67-05c0-4808-8e42-f79dc59414ff
+
+	measure 'Metro survival gap' =
+			VAR a = CALCULATE([5Y KM survival],KEEPFILTERS('RuralUrban'[Residence]="Metro"))
+			VAR b = CALCULATE([5Y KM survival],KEEPFILTERS('RuralUrban'[Residence]="Non-metro"))
+			RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b),100*(a-b))
+		formatString: 0.00 "pp"
+		displayFolder: Equity
+		lineageTag: 5be14d0b-6aaa-4858-a0f5-a719cbe97ac4
+
+	measure 'Priority score' = IF([Timed treatments]>=20 && NOT ISBLANK([Early mortality]) && NOT ISBLANK([Cancer-specific mortality]),100*([Delayed treatment]+[Early mortality]+[Cancer-specific mortality])/3)
+		formatString: 0.00
+		displayFolder: Equity
+		lineageTag: e375ace7-e10b-431a-b78c-e0f6fa521703
+
+	measure 'Priority top five' =
+			VAR currentType = SELECTEDVALUE(LeukemiaType[SiteRecode2008])
+			VAR currentAge = SELECTEDVALUE(AgeGroup[AgeGroup])
+			VAR candidates = CALCULATETABLE(
+			    ADDCOLUMNS(SUMMARIZE(Diagnosis,LeukemiaType[SiteRecode2008],AgeGroup[AgeGroup]),"@score",[Priority score],"@cases",[Total diagnoses]),
+			    ALLSELECTED(LeukemiaType[SiteRecode2008]), ALLSELECTED(AgeGroup))
+			VAR leaders = TOPN(5,FILTER(candidates,NOT ISBLANK([@score])),[@score],DESC,[@cases],DESC,LeukemiaType[SiteRecode2008],ASC,AgeGroup[AgeGroup],ASC)
+			RETURN IF(CONTAINS(leaders,LeukemiaType[SiteRecode2008],currentType,AgeGroup[AgeGroup],currentAge),[Priority score])
+		formatString: 0.00
+		displayFolder: Equity
+		lineageTag: 75d2ea8d-9c4f-4d7f-9b87-ec9e23202fca
+
+	measure 'Priority · Timed treatments' = IF(NOT ISBLANK([Priority top five]),[Timed treatments])
+		formatString: #,0
+		displayFolder: Equity
+		lineageTag: 2bdaa7d2-cd21-4a2c-b7d2-b442f379f8e9
+
+	measure 'Priority · Delayed treatment' = IF(NOT ISBLANK([Priority top five]),[Delayed treatment])
+		formatString: 0.00%
+		displayFolder: Equity
+		lineageTag: 62554f05-c537-4950-87a9-a7cdce7960ca
+
+	measure 'Priority · Early mortality' = IF(NOT ISBLANK([Priority top five]),[Early mortality])
+		formatString: 0.00%
+		displayFolder: Equity
+		lineageTag: f7634a08-3786-4ac2-b566-301c1771c2db
+
+	measure 'Priority · Cancer-specific mortality' = IF(NOT ISBLANK([Priority top five]),[Cancer-specific mortality])
+		formatString: 0.00%
+		displayFolder: Equity
+		lineageTag: ea76561f-e40e-4638-bfdf-249bf9972d48
+
+	measure 'Priority · Total diagnoses' = IF(NOT ISBLANK([Priority top five]),[Total diagnoses])
+		formatString: #,0
+		displayFolder: Equity
+		lineageTag: 1307e209-c6df-48c9-bf9c-5c3cb858f0af
+
+	measure 'Model ROC-AUC' = SELECTEDVALUE('Model metrics'[auc])
+		formatString: 0.000
+		displayFolder: AI
+		lineageTag: 5a47cff0-8f02-46b3-8fec-4301edd56b51
+
+	measure 'Model recall' = SELECTEDVALUE('Model metrics'[recall])
+		formatString: 0.00%
+		displayFolder: AI
+		lineageTag: 852e2487-ede0-413a-9b97-d61c8beb278c
+
+	measure 'Test accuracy' = SELECTEDVALUE('Model metrics'[test_accuracy])
+		formatString: 0.00%
+		displayFolder: AI
+		lineageTag: 3f485a58-4f41-4204-a9c4-526248dc80f3
+
+	measure 'Train accuracy' = SELECTEDVALUE('Model metrics'[train_accuracy])
+		formatString: 0.00%
+		displayFolder: AI
+		lineageTag: 53d78d8e-3a55-4473-acbf-c00905f6e11b
+
+	measure 'CV accuracy' = SELECTEDVALUE('Model metrics'[cv_accuracy])
+		formatString: 0.00%
+		displayFolder: AI
+		lineageTag: 078c886c-2a15-4e9d-8e04-4163406fdbea
+
+	measure 'Majority baseline' = SELECTEDVALUE('Model metrics'[majority_baseline])
+		formatString: 0.00%
+		displayFolder: AI
+		lineageTag: a6084d02-e1c5-4265-8a6c-37dbe00d51fd
+
+	measure 'Balanced accuracy' = SELECTEDVALUE('Model metrics'[balanced_accuracy])
+		formatString: 0.00%
+		displayFolder: AI
+		lineageTag: b37b8b11-f2d2-4262-8edb-59338b1b288b
+
+	measure 'Model F1' = SELECTEDVALUE('Model metrics'[f1])
+		formatString: 0.00%
+		displayFolder: AI
+		lineageTag: dfe9d838-9bd7-4ad4-aac9-97a0f6b83ec7
+
+	measure '5Y Model ROC-AUC' = CALCULATE([Model ROC-AUC],REMOVEFILTERS('Model metrics'),'Model metrics'[Horizon]=60)
+		formatString: 0.000
+		displayFolder: AI
+		lineageTag: 62accdfd-276b-4d70-b212-71c1a0ac5c87
+
+	measure '5Y Model recall' = CALCULATE([Model recall],REMOVEFILTERS('Model metrics'),'Model metrics'[Horizon]=60)
+		formatString: 0.00%
+		displayFolder: AI
+		lineageTag: 5a74134d-6bf2-4ccf-8c84-c5b8e18ed954
+
+	measure 'Saved predictions' = COALESCE(COUNTROWS(Predictions),0)
+		formatString: #,0
+		displayFolder: AI
+		lineageTag: 2a2b4403-b553-46d6-a8d1-343d54eece81
+
+	measure 'Latest prediction' = MAX(Predictions[PredictedAt])
+		formatString: yyyy-MM-dd HH:mm
+		displayFolder: AI
+		lineageTag: d84be521-9a6e-4c4e-9441-f68f71e74aa0
+
+	measure 'Prediction status' = IF([Saved predictions]=0,"No saved predictions",CONCATENATEX(TOPN(1,Predictions,Predictions[PredictedAt],DESC,Predictions[PredictionKey],DESC), Predictions[PredictedClass] & " | " & FORMAT(Predictions[Prob5Y],"0.0%")))
+		displayFolder: AI
+		lineageTag: c6e7a34a-4bd9-4523-bb8f-73565a518a50
+
+	measure 'Senior share' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(AgeGroup[BroadGroup]="Senior (65+)"))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: 7f000fde-89fe-4527-b95b-6125a783b216
+
+	measure 'Child share' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(AgeGroup[BroadGroup]="Child (0-14)"))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: e1fc2968-7eac-4d20-98fc-b2a2d6c10869
+
+	measure 'Male share' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(Patient[Sex]="Male"))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: f6829330-9216-4421-a1c5-9e9cda27cf8d
+
+	measure 'Metro residents' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(RuralUrban[Residence]="Metro"))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: e093b028-409f-4627-bb68-8c9cd996d8bb
+
+	measure 'Married share' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(LEFT(MaritalStatus[MaritalStatus],7)="Married"))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: e91720d7-c108-41b3-9682-815c61d0d4d0
+
+	measure 'Lab confirmed' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(LEFT(DiagnosticConfirmation[DiagConfirm],3)="Pos"))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: 7563cdca-689b-4e81-8011-ce835098d261
+
+	measure 'Multiple tumours' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(Diagnosis[TumorCount]>1))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: 9f9d2622-9637-4754-8db0-414da68fa55d
+
+	measure 'Lymphoid share' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(LeukemiaType[LineageGroup]="Lymphoid"))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: 39b6cb1d-4f31-42e0-9d6a-d032d2792d4d
+
+	measure 'Myeloid share' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(LeukemiaType[LineageGroup]="Myeloid"))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: e5870302-6721-49a6-8b81-bcde9974685b
+
+	measure 'Registry radiation' = DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(CONTAINSSTRING(Treatment[Radiation],"radiation") || LEFT(Treatment[Radiation],4)="Beam"))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: ee0740f1-386a-4527-8851-877164eaa29e
+
+	measure 'Observed treatment days' = MEDIAN(Diagnosis[DaysToTreatment])
+		formatString: 0.0
+		displayFolder: Registry
+		lineageTag: 478d3c34-8017-42cb-857b-a7f26a3b4d22
+
+	measure 'Income mortality spread' =
+			VAR bands=FILTER(VALUES(Income[IncomeBand]),LEFT(Income[IncomeBand],7)<>"Unknown" && NOT ISBLANK([Mortality]))
+			RETURN IF(COUNTROWS(bands)>1,100*(MAXX(bands,[Mortality])-MINX(bands,[Mortality])))
+		formatString: 0.00 "pp"
+		displayFolder: Equity
+		lineageTag: 780f595b-4f81-420a-86bf-18daad8b551c
+
+	measure 'Early deaths per diagnosis' = DIVIDE(COUNTROWS(FILTER(Diagnosis,Diagnosis[IsDead]=1 && NOT ISBLANK(Diagnosis[SurvivalMonths]) && Diagnosis[SurvivalMonths]<=1))+0,[Total diagnoses])
+		formatString: 0.00%
+		displayFolder: Registry
+		lineageTag: 855354f5-f442-4fb6-8658-7fad274225b1
+
+	measure 'Subtype count' = COUNTROWS(SUMMARIZE(Diagnosis,LeukemiaType[SiteRecode2008]))
+		formatString: #,0
+		displayFolder: Registry
+		lineageTag: c73e55b4-8539-42be-b1ad-ca84be843658
+
+	measure 'Most frequent subtype' = VAR candidates=FILTER(VALUES(LeukemiaType[SiteRecode2008]),[Total diagnoses]>0 && NOT ISBLANK([Total diagnoses])) RETURN CONCATENATEX(TOPN(1,candidates,[Total diagnoses],DESC,LeukemiaType[SiteRecode2008],ASC),LeukemiaType[SiteRecode2008],"")
+		displayFolder: Registry
+		lineageTag: dee8e3ea-ce2d-4ba4-a7ed-06cf43aac536
+
+	measure 'Highest mortality subtype' = VAR candidates=FILTER(VALUES(LeukemiaType[SiteRecode2008]),[Total diagnoses]>500 && NOT ISBLANK([Mortality])) RETURN CONCATENATEX(TOPN(1,candidates,[Mortality],DESC,LeukemiaType[SiteRecode2008],ASC),LeukemiaType[SiteRecode2008],"")
+		displayFolder: Registry
+		lineageTag: 8139e99e-63fb-4a37-87d5-5bce11a71dd7
+
+	measure 'Best registry 5Y subtype' = VAR candidates=FILTER(VALUES(LeukemiaType[SiteRecode2008]),[Total diagnoses]>500 && NOT ISBLANK([5Y registry milestone])) RETURN CONCATENATEX(TOPN(1,candidates,[5Y registry milestone],DESC,LeukemiaType[SiteRecode2008],ASC),LeukemiaType[SiteRecode2008],"")
+		displayFolder: Registry
+		lineageTag: aba28345-f17f-42b0-8a5d-36ac1d9291b3
+
+	measure 'Youngest subtype' = VAR candidates=FILTER(VALUES(LeukemiaType[SiteRecode2008]),[Total diagnoses]>0 && NOT ISBLANK([Mean diagnosis age])) RETURN CONCATENATEX(TOPN(1,candidates,[Mean diagnosis age],ASC,LeukemiaType[SiteRecode2008],ASC),LeukemiaType[SiteRecode2008],"")
+		displayFolder: Registry
+		lineageTag: fbb35ef8-10a0-42cb-8971-7344a6571c5e
+
+	measure 'Feature AUC drop' = MAX('Feature importance'[auc_drop])
+		formatString: 0.000
+		displayFolder: AI
+		lineageTag: f98bf7c2-9970-456d-bcaf-9c7fdfa3601e
+
+	measure 'Total diagnoses baseline' = CALCULATE([Total diagnoses], REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Registry comparisons
+		lineageTag: 6aaa76ff-21b5-4515-87c1-38dd58336711
+
+	measure 'Total diagnoses delta' = VAR v=[Total diagnoses] VAR b=[Total diagnoses baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+		formatString: #,0
+		displayFolder: Registry comparisons
+		lineageTag: 61b4811b-58a8-4c32-ab41-65f663b08b59
+
+	measure 'Unique patients baseline' = CALCULATE([Unique patients], REMOVEFILTERS())
+		formatString: #,0
+		displayFolder: Registry comparisons
+		lineageTag: a3176bbb-a997-4768-b460-8154097168e6
+
+	measure 'Unique patients delta' = VAR v=[Unique patients] VAR b=[Unique patients baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+		formatString: #,0
+		displayFolder: Registry comparisons
+		lineageTag: 7b7bad86-be29-4974-883b-4361f460634b
+
+	measure 'Cancer-specific mortality baseline' = CALCULATE([Cancer-specific mortality], REMOVEFILTERS())
+		formatString: 0.00%
+		displayFolder: Registry comparisons
+		lineageTag: ab4ca6bd-8124-4bc0-b837-43cc64b1f834
+
+	measure 'Cancer-specific mortality delta' = VAR v=[Cancer-specific mortality] VAR b=[Cancer-specific mortality baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),100*(v-b))
+		formatString: 0.00 "pp"
+		displayFolder: Registry comparisons
+		lineageTag: 408fe9bb-336e-4670-afd4-31d8d9662294
+
+	measure '5Y KM survival baseline' = CALCULATE([5Y KM survival], REMOVEFILTERS())
+		formatString: 0.00%
+		displayFolder: Registry comparisons
+		lineageTag: d8b8448b-3d7c-4446-848c-4e402e3966af
+
+	measure '5Y KM survival delta' = VAR v=[5Y KM survival] VAR b=[5Y KM survival baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),100*(v-b))
+		formatString: 0.00 "pp"
+		displayFolder: Registry comparisons
+		lineageTag: 2e1ed75d-238d-4630-9d4c-c3cde631909a
+
+	measure 'Median KM months baseline' = CALCULATE([Median KM months], REMOVEFILTERS())
+		formatString: 0
+		displayFolder: Registry comparisons
+		lineageTag: 6144f820-20e6-4299-aba0-28b829aa1828
+
+	measure 'Median KM months delta' = VAR v=[Median KM months] VAR b=[Median KM months baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+		formatString: 0
+		displayFolder: Registry comparisons
+		lineageTag: 145ea4d8-40b1-4a51-a3ab-2ccd0827ceaf
+
+	measure 'Early mortality baseline' = CALCULATE([Early mortality], REMOVEFILTERS())
+		formatString: 0.00%
+		displayFolder: Registry comparisons
+		lineageTag: ceb9e24a-0521-4f11-a836-3f52dd6e1e09
+
+	measure 'Early mortality delta' = VAR v=[Early mortality] VAR b=[Early mortality baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),100*(v-b))
+		formatString: 0.00 "pp"
+		displayFolder: Registry comparisons
+		lineageTag: 503a0b50-3fe6-4b92-b4ce-e5147f652e6a
+
+	measure 'Treatment coverage baseline' = CALCULATE([Treatment coverage], REMOVEFILTERS())
+		formatString: 0.00%
+		displayFolder: Registry comparisons
+		lineageTag: c4955434-dc2f-4883-ac25-15028efd3214
+
+	measure 'Treatment coverage delta' = VAR v=[Treatment coverage] VAR b=[Treatment coverage baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),100*(v-b))
+		formatString: 0.00 "pp"
+		displayFolder: Registry comparisons
+		lineageTag: cf21cd4b-00e0-48ab-b19a-d8206cdcc08d
+
+	measure 'Median treatment days baseline' = CALCULATE([Median treatment days], REMOVEFILTERS())
+		formatString: 0.0
+		displayFolder: Registry comparisons
+		lineageTag: ed71eaad-fc21-42fe-8a71-6dbb0aa0c370
+
+	measure 'Median treatment days delta' = VAR v=[Median treatment days] VAR b=[Median treatment days baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+		formatString: 0.0
+		displayFolder: Registry comparisons
+		lineageTag: f6bf4443-73a2-46fe-8180-2eb3baa572ae
+
+	measure 'Delayed treatment baseline' = CALCULATE([Delayed treatment], REMOVEFILTERS())
+		formatString: 0.00%
+		displayFolder: Registry comparisons
+		lineageTag: f5a05abe-b2f2-4730-9765-5722e9fd7cdf
+
+	measure 'Delayed treatment delta' = VAR v=[Delayed treatment] VAR b=[Delayed treatment baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),100*(v-b))
+		formatString: 0.00 "pp"
+		displayFolder: Registry comparisons
+		lineageTag: fbbe83f7-de36-4ead-b058-7bfdb49797dc
+
+	measure 'Income survival gap baseline' = CALCULATE([Income survival gap], REMOVEFILTERS())
+		formatString: 0.00 "pp"
+		displayFolder: Registry comparisons
+		lineageTag: 73e092c8-0173-4d8e-8a67-f617185e76c3
+
+	measure 'Income survival gap delta' = VAR v=[Income survival gap] VAR b=[Income survival gap baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+		formatString: 0.00 "pp"
+		displayFolder: Registry comparisons
+		lineageTag: 7dee1b12-d88f-4dee-a466-c06e53a8db7d
+
+	measure 'Metro survival gap baseline' = CALCULATE([Metro survival gap], REMOVEFILTERS())
+		formatString: 0.00 "pp"
+		displayFolder: Registry comparisons
+		lineageTag: b2f98d09-f1cd-4502-8719-c7a2c817959a
+
+	measure 'Metro survival gap delta' = VAR v=[Metro survival gap] VAR b=[Metro survival gap baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+		formatString: 0.00 "pp"
+		displayFolder: Registry comparisons
+		lineageTag: 2339db28-be9f-4b55-b0e4-980aa07d297a
+
+	measure 'Total diagnoses YoY' =
+			VAR y=SELECTEDVALUE(DiagnosisYear[YearKey])
+			VAR priorValue=CALCULATE([Total diagnoses],REMOVEFILTERS(DiagnosisYear),DiagnosisYear[YearKey]=y-1)
+			VAR currentValue=[Total diagnoses]
+			RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(currentValue) && NOT ISBLANK(priorValue),DIVIDE(currentValue-priorValue,priorValue))
+		formatString: 0.00%
+		displayFolder: Year over year
+		lineageTag: fc113a29-847c-418c-a4a1-d912ce208491
+
+	measure '5Y KM survival YoY' =
+			VAR y=SELECTEDVALUE(DiagnosisYear[YearKey])
+			VAR priorValue=CALCULATE([5Y KM survival],REMOVEFILTERS(DiagnosisYear),DiagnosisYear[YearKey]=y-1)
+			VAR currentValue=[5Y KM survival]
+			RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(currentValue) && NOT ISBLANK(priorValue),100*(currentValue-priorValue))
+		formatString: 0.00 "pp"
+		displayFolder: Year over year
+		lineageTag: 75eb7570-4834-4ba9-941a-bb5c0bd07949
+
+	measure 'Delayed treatment YoY' =
+			VAR y=SELECTEDVALUE(DiagnosisYear[YearKey])
+			VAR priorValue=CALCULATE([Delayed treatment],REMOVEFILTERS(DiagnosisYear),DiagnosisYear[YearKey]=y-1)
+			VAR currentValue=[Delayed treatment]
+			RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(currentValue) && NOT ISBLANK(priorValue),100*(currentValue-priorValue))
+		formatString: 0.00 "pp"
+		displayFolder: Year over year
+		lineageTag: 22950913-892c-4a79-aa1d-eb8173beb168
+
+	measure 'Sex survival gap' =
+			VAR maleRate = CALCULATE([5Y KM survival], KEEPFILTERS(Patient[Sex]="Male"))
+			VAR femaleRate = CALCULATE([5Y KM survival], KEEPFILTERS(Patient[Sex]="Female"))
+			RETURN IF(NOT ISBLANK(maleRate) && NOT ISBLANK(femaleRate), 100*(maleRate-femaleRate))
+		formatString: 0.00 "pp"
+		displayFolder: Equity
+		lineageTag: 5505beba-3ed8-442b-8a7a-926d74aa4df8
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: e8b84905-59ec-42c7-bc0b-657325ac900f
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder=Int64.Type], {{0}})
+

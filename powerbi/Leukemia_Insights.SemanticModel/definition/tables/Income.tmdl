@@ -1,0 +1,26 @@
+table Income
+	lineageTag: 1d94b977-1521-4534-88bd-d1cb49ae7f32
+
+	column IncomeKey
+		dataType: int64
+		lineageTag: 1107371f-1698-44ff-95cc-4cca433d73d9
+		summarizeBy: none
+		sourceColumn: IncomeKey
+
+	column IncomeBand
+		dataType: string
+		lineageTag: fc02eb01-0550-4dcc-af43-63e27529f351
+		summarizeBy: none
+		sourceColumn: IncomeBand
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		lineageTag: c45ed996-4963-4bec-ad78-d0e87bd1f657
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	partition Income = m
+		mode: import
+		source = Sql.Database("DESKTOP-HUGN7SG\SQLEXPRESS", "LeukemiaDW", [Query="SELECT d.IncomeKey, d.IncomeBand, d.SortOrder#(lf)FROM dim.Income AS d"])
+

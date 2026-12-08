@@ -1,0 +1,323 @@
+-- Run in DAX Query View, or copy individual expressions into New measure.
+DEFINE
+    MEASURE '_Measures'[Total diagnoses] =
+        COALESCE(COUNTROWS(Diagnosis), 0)
+
+    MEASURE '_Measures'[Unique patients] =
+        COALESCE(DISTINCTCOUNT(Diagnosis[PatientKey]), 0)
+
+    MEASURE '_Measures'[Mortality] =
+        AVERAGE(Diagnosis[IsDead])
+
+    MEASURE '_Measures'[Cancer-specific mortality] =
+        AVERAGE(Diagnosis[IsCancerDeath])
+
+    MEASURE '_Measures'[Other-cause mortality] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis), Diagnosis[IsDead]=1, Diagnosis[IsCancerDeath]=0), [Total diagnoses])
+
+    MEASURE '_Measures'[Mean diagnosis age] =
+        AVERAGE(Diagnosis[AgeYears])
+
+    MEASURE '_Measures'[Observed median follow-up] =
+        MEDIAN(Diagnosis[SurvivalMonths])
+
+    MEASURE '_Measures'[Early mortality] =
+        VAR eligible = FILTER(Diagnosis, NOT ISBLANK(Diagnosis[SurvivalMonths]) && Diagnosis[SurvivalMonths]>=0 && NOT ISBLANK(Diagnosis[IsDead]))
+        VAR followed = COUNTROWS(SUMMARIZE(eligible, Diagnosis[PatientKey]))
+        VAR earlyDeaths = FILTER(eligible, Diagnosis[IsDead]=1 && Diagnosis[SurvivalMonths]<=1)
+        RETURN DIVIDE(COALESCE(COUNTROWS(SUMMARIZE(earlyDeaths,Diagnosis[PatientKey])),0), followed)
+
+    MEASURE '_Measures'[KM survival] =
+        VAR monthly = FILTER(
+            ADDCOLUMNS(VALUES(Diagnosis[SurvivalMonths]),
+                "@n", CALCULATE(COUNT(Diagnosis[IsDead])),
+                "@d", CALCULATE(SUM(Diagnosis[IsDead]))),
+            NOT ISBLANK(Diagnosis[SurvivalMonths]) && Diagnosis[SurvivalMonths]>=0 && [@n]>0)
+        VAR steps = ADDCOLUMNS(monthly, "@step",
+            VAR t = Diagnosis[SurvivalMonths]
+            VAR atRisk = SUMX(FILTER(monthly,Diagnosis[SurvivalMonths]>=t),[@n])
+            RETURN 1-DIVIDE([@d],atRisk))
+        VAR horizon = SELECTEDVALUE(Followup[Month])
+        VAR observed = FILTER(steps,Diagnosis[SurvivalMonths]<=horizon)
+        VAR survival = IF(ISEMPTY(observed),1,PRODUCTX(observed,[@step]))
+        RETURN IF(NOT ISBLANK(horizon) && NOT ISEMPTY(monthly) && (MAXX(monthly,Diagnosis[SurvivalMonths])>=horizon || survival=0), survival)
+
+    MEASURE '_Measures'[1Y KM survival] =
+        CALCULATE([KM survival], REMOVEFILTERS(Followup), Followup[Month]=12)
+
+    MEASURE '_Measures'[1Y registry milestone] =
+        VAR cohort = CALCULATETABLE(Diagnosis,KEEPFILTERS(Diagnosis[YearKey]<=2018))
+        RETURN DIVIDE(COUNTROWS(FILTER(cohort,Diagnosis[SurvivalMonths]>=12 || Diagnosis[IsDead]=0))+0,COUNTROWS(cohort))
+
+    MEASURE '_Measures'[3Y KM survival] =
+        CALCULATE([KM survival], REMOVEFILTERS(Followup), Followup[Month]=36)
+
+    MEASURE '_Measures'[3Y registry milestone] =
+        VAR cohort = CALCULATETABLE(Diagnosis,KEEPFILTERS(Diagnosis[YearKey]<=2018))
+        RETURN DIVIDE(COUNTROWS(FILTER(cohort,Diagnosis[SurvivalMonths]>=36 || Diagnosis[IsDead]=0))+0,COUNTROWS(cohort))
+
+    MEASURE '_Measures'[5Y KM survival] =
+        CALCULATE([KM survival], REMOVEFILTERS(Followup), Followup[Month]=60)
+
+    MEASURE '_Measures'[5Y registry milestone] =
+        VAR cohort = CALCULATETABLE(Diagnosis,KEEPFILTERS(Diagnosis[YearKey]<=2018))
+        RETURN DIVIDE(COUNTROWS(FILTER(cohort,Diagnosis[SurvivalMonths]>=60 || Diagnosis[IsDead]=0))+0,COUNTROWS(cohort))
+
+    MEASURE '_Measures'[Median KM months] =
+        VAR monthly = FILTER(
+            ADDCOLUMNS(VALUES(Diagnosis[SurvivalMonths]),
+                "@n", CALCULATE(COUNT(Diagnosis[IsDead])),
+                "@d", CALCULATE(SUM(Diagnosis[IsDead]))),
+            NOT ISBLANK(Diagnosis[SurvivalMonths]) && Diagnosis[SurvivalMonths]>=0 && [@n]>0)
+        VAR steps = ADDCOLUMNS(monthly, "@step",
+            VAR t = Diagnosis[SurvivalMonths]
+            VAR atRisk = SUMX(FILTER(monthly,Diagnosis[SurvivalMonths]>=t),[@n])
+            RETURN 1-DIVIDE([@d],atRisk))
+        VAR crossed = FILTER(steps,
+            VAR t = Diagnosis[SurvivalMonths]
+            RETURN PRODUCTX(FILTER(steps,Diagnosis[SurvivalMonths]<=t),[@step]) <= 0.50000000000001)
+        RETURN MINX(crossed, Diagnosis[SurvivalMonths])
+
+    MEASURE '_Measures'[Treatment coverage] =
+        AVERAGE(Diagnosis[Treated])
+
+    MEASURE '_Measures'[Timed treatments] =
+        COUNT(Diagnosis[TimedDays])
+
+    MEASURE '_Measures'[Median treatment days] =
+        MEDIAN(Diagnosis[TimedDays])
+
+    MEASURE '_Measures'[Delayed treatment] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis), KEEPFILTERS(Diagnosis[TimedDays]>30))+0,[Timed treatments])
+
+    MEASURE '_Measures'[Chemotherapy] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis), KEEPFILTERS(Treatment[Chemo]="Yes"))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Deaths] =
+        SUM(Diagnosis[IsDead])
+
+    MEASURE '_Measures'[Income survival gap] =
+        VAR known = FILTER(ALL(Income),LEFT(Income[IncomeBand],7)<>"Unknown")
+        VAR lowBand = MINX(known, Income[SortOrder])
+        VAR highBand = MAXX(known, Income[SortOrder])
+        VAR a = CALCULATE([5Y KM survival],KEEPFILTERS('Income'[SortOrder]=highBand))
+        VAR b = CALCULATE([5Y KM survival],KEEPFILTERS('Income'[SortOrder]=lowBand))
+        RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b),100*(a-b))
+
+    MEASURE '_Measures'[Metro survival gap] =
+        VAR a = CALCULATE([5Y KM survival],KEEPFILTERS('RuralUrban'[Residence]="Metro"))
+        VAR b = CALCULATE([5Y KM survival],KEEPFILTERS('RuralUrban'[Residence]="Non-metro"))
+        RETURN IF(NOT ISBLANK(a) && NOT ISBLANK(b),100*(a-b))
+
+    MEASURE '_Measures'[Priority score] =
+        IF([Timed treatments]>=20 && NOT ISBLANK([Early mortality]) && NOT ISBLANK([Cancer-specific mortality]),100*([Delayed treatment]+[Early mortality]+[Cancer-specific mortality])/3)
+
+    MEASURE '_Measures'[Priority top five] =
+        VAR currentType = SELECTEDVALUE(LeukemiaType[SiteRecode2008])
+        VAR currentAge = SELECTEDVALUE(AgeGroup[AgeGroup])
+        VAR candidates = CALCULATETABLE(
+            ADDCOLUMNS(SUMMARIZE(Diagnosis,LeukemiaType[SiteRecode2008],AgeGroup[AgeGroup]),"@score",[Priority score],"@cases",[Total diagnoses]),
+            ALLSELECTED(LeukemiaType[SiteRecode2008]), ALLSELECTED(AgeGroup))
+        VAR leaders = TOPN(5,FILTER(candidates,NOT ISBLANK([@score])),[@score],DESC,[@cases],DESC,LeukemiaType[SiteRecode2008],ASC,AgeGroup[AgeGroup],ASC)
+        RETURN IF(CONTAINS(leaders,LeukemiaType[SiteRecode2008],currentType,AgeGroup[AgeGroup],currentAge),[Priority score])
+
+    MEASURE '_Measures'[Priority · Timed treatments] =
+        IF(NOT ISBLANK([Priority top five]),[Timed treatments])
+
+    MEASURE '_Measures'[Priority · Delayed treatment] =
+        IF(NOT ISBLANK([Priority top five]),[Delayed treatment])
+
+    MEASURE '_Measures'[Priority · Early mortality] =
+        IF(NOT ISBLANK([Priority top five]),[Early mortality])
+
+    MEASURE '_Measures'[Priority · Cancer-specific mortality] =
+        IF(NOT ISBLANK([Priority top five]),[Cancer-specific mortality])
+
+    MEASURE '_Measures'[Priority · Total diagnoses] =
+        IF(NOT ISBLANK([Priority top five]),[Total diagnoses])
+
+    MEASURE '_Measures'[Model ROC-AUC] =
+        SELECTEDVALUE('Model metrics'[auc])
+
+    MEASURE '_Measures'[Model recall] =
+        SELECTEDVALUE('Model metrics'[recall])
+
+    MEASURE '_Measures'[Test accuracy] =
+        SELECTEDVALUE('Model metrics'[test_accuracy])
+
+    MEASURE '_Measures'[Train accuracy] =
+        SELECTEDVALUE('Model metrics'[train_accuracy])
+
+    MEASURE '_Measures'[CV accuracy] =
+        SELECTEDVALUE('Model metrics'[cv_accuracy])
+
+    MEASURE '_Measures'[Majority baseline] =
+        SELECTEDVALUE('Model metrics'[majority_baseline])
+
+    MEASURE '_Measures'[Balanced accuracy] =
+        SELECTEDVALUE('Model metrics'[balanced_accuracy])
+
+    MEASURE '_Measures'[Model F1] =
+        SELECTEDVALUE('Model metrics'[f1])
+
+    MEASURE '_Measures'[5Y Model ROC-AUC] =
+        CALCULATE([Model ROC-AUC],REMOVEFILTERS('Model metrics'),'Model metrics'[Horizon]=60)
+
+    MEASURE '_Measures'[5Y Model recall] =
+        CALCULATE([Model recall],REMOVEFILTERS('Model metrics'),'Model metrics'[Horizon]=60)
+
+    MEASURE '_Measures'[Saved predictions] =
+        COALESCE(COUNTROWS(Predictions),0)
+
+    MEASURE '_Measures'[Latest prediction] =
+        MAX(Predictions[PredictedAt])
+
+    MEASURE '_Measures'[Prediction status] =
+        IF([Saved predictions]=0,"No saved predictions",CONCATENATEX(TOPN(1,Predictions,Predictions[PredictedAt],DESC,Predictions[PredictionKey],DESC), Predictions[PredictedClass] & " | " & FORMAT(Predictions[Prob5Y],"0.0%")))
+
+    MEASURE '_Measures'[Senior share] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(AgeGroup[BroadGroup]="Senior (65+)"))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Child share] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(AgeGroup[BroadGroup]="Child (0-14)"))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Male share] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(Patient[Sex]="Male"))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Metro residents] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(RuralUrban[Residence]="Metro"))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Married share] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(LEFT(MaritalStatus[MaritalStatus],7)="Married"))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Lab confirmed] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(LEFT(DiagnosticConfirmation[DiagConfirm],3)="Pos"))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Multiple tumours] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(Diagnosis[TumorCount]>1))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Lymphoid share] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(LeukemiaType[LineageGroup]="Lymphoid"))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Myeloid share] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(LeukemiaType[LineageGroup]="Myeloid"))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Registry radiation] =
+        DIVIDE(CALCULATE(COUNTROWS(Diagnosis),KEEPFILTERS(CONTAINSSTRING(Treatment[Radiation],"radiation") || LEFT(Treatment[Radiation],4)="Beam"))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Observed treatment days] =
+        MEDIAN(Diagnosis[DaysToTreatment])
+
+    MEASURE '_Measures'[Income mortality spread] =
+        VAR bands=FILTER(VALUES(Income[IncomeBand]),LEFT(Income[IncomeBand],7)<>"Unknown" && NOT ISBLANK([Mortality]))
+        RETURN IF(COUNTROWS(bands)>1,100*(MAXX(bands,[Mortality])-MINX(bands,[Mortality])))
+
+    MEASURE '_Measures'[Early deaths per diagnosis] =
+        DIVIDE(COUNTROWS(FILTER(Diagnosis,Diagnosis[IsDead]=1 && NOT ISBLANK(Diagnosis[SurvivalMonths]) && Diagnosis[SurvivalMonths]<=1))+0,[Total diagnoses])
+
+    MEASURE '_Measures'[Subtype count] =
+        COUNTROWS(SUMMARIZE(Diagnosis,LeukemiaType[SiteRecode2008]))
+
+    MEASURE '_Measures'[Most frequent subtype] =
+        VAR candidates=FILTER(VALUES(LeukemiaType[SiteRecode2008]),[Total diagnoses]>0 && NOT ISBLANK([Total diagnoses])) RETURN CONCATENATEX(TOPN(1,candidates,[Total diagnoses],DESC,LeukemiaType[SiteRecode2008],ASC),LeukemiaType[SiteRecode2008],"")
+
+    MEASURE '_Measures'[Highest mortality subtype] =
+        VAR candidates=FILTER(VALUES(LeukemiaType[SiteRecode2008]),[Total diagnoses]>500 && NOT ISBLANK([Mortality])) RETURN CONCATENATEX(TOPN(1,candidates,[Mortality],DESC,LeukemiaType[SiteRecode2008],ASC),LeukemiaType[SiteRecode2008],"")
+
+    MEASURE '_Measures'[Best registry 5Y subtype] =
+        VAR candidates=FILTER(VALUES(LeukemiaType[SiteRecode2008]),[Total diagnoses]>500 && NOT ISBLANK([5Y registry milestone])) RETURN CONCATENATEX(TOPN(1,candidates,[5Y registry milestone],DESC,LeukemiaType[SiteRecode2008],ASC),LeukemiaType[SiteRecode2008],"")
+
+    MEASURE '_Measures'[Youngest subtype] =
+        VAR candidates=FILTER(VALUES(LeukemiaType[SiteRecode2008]),[Total diagnoses]>0 && NOT ISBLANK([Mean diagnosis age])) RETURN CONCATENATEX(TOPN(1,candidates,[Mean diagnosis age],ASC,LeukemiaType[SiteRecode2008],ASC),LeukemiaType[SiteRecode2008],"")
+
+    MEASURE '_Measures'[Feature AUC drop] =
+        MAX('Feature importance'[auc_drop])
+
+    MEASURE '_Measures'[Total diagnoses baseline] =
+        CALCULATE([Total diagnoses], REMOVEFILTERS())
+
+    MEASURE '_Measures'[Total diagnoses delta] =
+        VAR v=[Total diagnoses] VAR b=[Total diagnoses baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+
+    MEASURE '_Measures'[Unique patients baseline] =
+        CALCULATE([Unique patients], REMOVEFILTERS())
+
+    MEASURE '_Measures'[Unique patients delta] =
+        VAR v=[Unique patients] VAR b=[Unique patients baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+
+    MEASURE '_Measures'[Cancer-specific mortality baseline] =
+        CALCULATE([Cancer-specific mortality], REMOVEFILTERS())
+
+    MEASURE '_Measures'[Cancer-specific mortality delta] =
+        VAR v=[Cancer-specific mortality] VAR b=[Cancer-specific mortality baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),100*(v-b))
+
+    MEASURE '_Measures'[5Y KM survival baseline] =
+        CALCULATE([5Y KM survival], REMOVEFILTERS())
+
+    MEASURE '_Measures'[5Y KM survival delta] =
+        VAR v=[5Y KM survival] VAR b=[5Y KM survival baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),100*(v-b))
+
+    MEASURE '_Measures'[Median KM months baseline] =
+        CALCULATE([Median KM months], REMOVEFILTERS())
+
+    MEASURE '_Measures'[Median KM months delta] =
+        VAR v=[Median KM months] VAR b=[Median KM months baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+
+    MEASURE '_Measures'[Early mortality baseline] =
+        CALCULATE([Early mortality], REMOVEFILTERS())
+
+    MEASURE '_Measures'[Early mortality delta] =
+        VAR v=[Early mortality] VAR b=[Early mortality baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),100*(v-b))
+
+    MEASURE '_Measures'[Treatment coverage baseline] =
+        CALCULATE([Treatment coverage], REMOVEFILTERS())
+
+    MEASURE '_Measures'[Treatment coverage delta] =
+        VAR v=[Treatment coverage] VAR b=[Treatment coverage baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),100*(v-b))
+
+    MEASURE '_Measures'[Median treatment days baseline] =
+        CALCULATE([Median treatment days], REMOVEFILTERS())
+
+    MEASURE '_Measures'[Median treatment days delta] =
+        VAR v=[Median treatment days] VAR b=[Median treatment days baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+
+    MEASURE '_Measures'[Delayed treatment baseline] =
+        CALCULATE([Delayed treatment], REMOVEFILTERS())
+
+    MEASURE '_Measures'[Delayed treatment delta] =
+        VAR v=[Delayed treatment] VAR b=[Delayed treatment baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),100*(v-b))
+
+    MEASURE '_Measures'[Income survival gap baseline] =
+        CALCULATE([Income survival gap], REMOVEFILTERS())
+
+    MEASURE '_Measures'[Income survival gap delta] =
+        VAR v=[Income survival gap] VAR b=[Income survival gap baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+
+    MEASURE '_Measures'[Metro survival gap baseline] =
+        CALCULATE([Metro survival gap], REMOVEFILTERS())
+
+    MEASURE '_Measures'[Metro survival gap delta] =
+        VAR v=[Metro survival gap] VAR b=[Metro survival gap baseline] RETURN IF(NOT ISBLANK(v) && NOT ISBLANK(b),(v-b))
+
+    MEASURE '_Measures'[Total diagnoses YoY] =
+        VAR y=SELECTEDVALUE(DiagnosisYear[YearKey])
+        VAR priorValue=CALCULATE([Total diagnoses],REMOVEFILTERS(DiagnosisYear),DiagnosisYear[YearKey]=y-1)
+        VAR currentValue=[Total diagnoses]
+        RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(currentValue) && NOT ISBLANK(priorValue),DIVIDE(currentValue-priorValue,priorValue))
+
+    MEASURE '_Measures'[5Y KM survival YoY] =
+        VAR y=SELECTEDVALUE(DiagnosisYear[YearKey])
+        VAR priorValue=CALCULATE([5Y KM survival],REMOVEFILTERS(DiagnosisYear),DiagnosisYear[YearKey]=y-1)
+        VAR currentValue=[5Y KM survival]
+        RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(currentValue) && NOT ISBLANK(priorValue),100*(currentValue-priorValue))
+
+    MEASURE '_Measures'[Delayed treatment YoY] =
+        VAR y=SELECTEDVALUE(DiagnosisYear[YearKey])
+        VAR priorValue=CALCULATE([Delayed treatment],REMOVEFILTERS(DiagnosisYear),DiagnosisYear[YearKey]=y-1)
+        VAR currentValue=[Delayed treatment]
+        RETURN IF(NOT ISBLANK(y) && NOT ISBLANK(currentValue) && NOT ISBLANK(priorValue),100*(currentValue-priorValue))
+    MEASURE '_Measures'[Sex survival gap] =
+        VAR maleRate = CALCULATE([5Y KM survival], KEEPFILTERS(Patient[Sex]="Male"))
+        VAR femaleRate = CALCULATE([5Y KM survival], KEEPFILTERS(Patient[Sex]="Female"))
+        RETURN IF(NOT ISBLANK(maleRate) && NOT ISBLANK(femaleRate), 100*(maleRate-femaleRate))
+EVALUATE ROW("Diagnoses",[Total diagnoses],"5Y survival",[5Y KM survival],"Recall",[5Y Model recall])
